@@ -1,0 +1,1534 @@
+/* ===================================
+   RESPONSIVE DESIGN - MOBILE FIRST
+   =================================== */
+
+/* ===================================
+   BREAKPOINT SYSTEM
+   =================================== */
+
+/* 
+   Mobile First Approach:
+   - Base styles: 320px+ (mobile)
+   - sm: 640px+ (large mobile)
+   - md: 768px+ (tablet)
+   - lg: 1024px+ (desktop)
+   - xl: 1280px+ (large desktop)
+*/
+
+:root {
+  /* Responsive breakpoints */
+  --breakpoint-sm: 40rem;    /* 640px */
+  --breakpoint-md: 48rem;    /* 768px */
+  --breakpoint-lg: 64rem;    /* 1024px */
+  --breakpoint-xl: 80rem;    /* 1280px */
+}
+
+/* ===================================
+   BASE MOBILE STYLES (320px+)
+   =================================== */
+
+/* Container responsive behavior */
+.container {
+  padding: 0 var(--space-4);
+}
+
+/* Typography responsive scaling */
+h1 { font-size: var(--font-size-3xl); }
+h2 { font-size: var(--font-size-2xl); }
+h3 { font-size: var(--font-size-xl); }
+h4 { font-size: var(--font-size-lg); }
+h5 { font-size: var(--font-size-base); }
+h6 { font-size: var(--font-size-sm); }
+
+/* Section spacing for mobile */
+.section {
+  padding: var(--space-16) 0;
+}
+
+/* Grid system - mobile first */
+.grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr;
+}
+
+/* Flexbox responsive utilities */
+.flex-mobile-col {
+  flex-direction: column;
+}
+
+/* ===================================
+   SMALL TABLETS (640px+)
+   =================================== */
+
+@media (min-width: 40rem) {
+  /* Container adjustments */
+  .container {
+    padding: 0 var(--space-6);
+  }
+  
+  /* Typography scaling */
+  h1 { font-size: var(--font-size-4xl); }
+  h2 { font-size: var(--font-size-3xl); }
+  
+  /* Section spacing increase */
+  .section {
+    padding: var(--space-20) 0;
+  }
+  
+  /* Grid system - 2 columns */
+  .grid-sm-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  /* Responsive utilities */
+  .sm\:flex-row {
+    flex-direction: row;
+  }
+  
+  .sm\:text-left {
+    text-align: left;
+  }
+  
+  .sm\:text-center {
+    text-align: center;
+  }
+  
+  /* Spacing adjustments */
+  .sm\:p-6 {
+    padding: var(--space-6);
+  }
+  
+  .sm\:mt-8 {
+    margin-top: var(--space-8);
+  }
+  
+  .sm\:mb-8 {
+    margin-bottom: var(--space-8);
+  }
+}
+
+/* ===================================
+   LARGE TABLETS (768px+)
+   =================================== */
+
+@media (min-width: 48rem) {
+  /* Container adjustments */
+  .container {
+    padding: 0 var(--space-8);
+  }
+  
+  /* Typography scaling */
+  h1 { font-size: var(--font-size-5xl); }
+  
+  /* Section spacing */
+  .section {
+    padding: var(--space-24) 0;
+  }
+  
+  /* Grid system - 3 columns */
+  .grid-md-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .grid-md-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  /* Two-column layouts */
+  .two-col-md {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+    align-items: center;
+  }
+  
+  /* Responsive utilities */
+  .md\:flex-row {
+    flex-direction: row;
+  }
+  
+  .md\:text-left {
+    text-align: left;
+  }
+  
+  .md\:block {
+    display: block;
+  }
+  
+  .md\:hidden {
+    display: none;
+  }
+  
+  /* Spacing adjustments */
+  .md\:p-8 {
+    padding: var(--space-8);
+  }
+  
+  .md\:mt-12 {
+    margin-top: var(--space-12);
+  }
+  
+  .md\:mb-12 {
+    margin-bottom: var(--space-12);
+  }
+}
+
+/* ===================================
+   DESKTOP (1024px+)
+   =================================== */
+
+@media (min-width: 64rem) {
+  /* Container max-width and padding */
+  .container {
+    max-width: 1200px;
+    padding: 0 var(--space-8);
+  }
+  
+  /* Section spacing */
+  .section {
+    padding: var(--space-24) 0;
+  }
+  
+  /* Grid system - 4 columns */
+  .grid-lg-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .grid-lg-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  /* Advanced layouts */
+  .sidebar-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: var(--space-12);
+  }
+  
+  /* Hero section full height */
+  .hero-full {
+    min-height: 100vh;
+  }
+  
+  /* Responsive utilities */
+  .lg\:flex-row {
+    flex-direction: row;
+  }
+  
+  .lg\:text-left {
+    text-align: left;
+  }
+  
+  .lg\:block {
+    display: block;
+  }
+  
+  .lg\:hidden {
+    display: none;
+  }
+  
+  /* Spacing adjustments */
+  .lg\:p-12 {
+    padding: var(--space-12);
+  }
+  
+  .lg\:mt-16 {
+    margin-top: var(--space-16);
+  }
+  
+  .lg\:mb-16 {
+    margin-bottom: var(--space-16);
+  }
+}
+
+/* ===================================
+   LARGE DESKTOP (1280px+)
+   =================================== */
+
+@media (min-width: 80rem) {
+  /* Container adjustments for large screens */
+  .container {
+    max-width: 1400px;
+  }
+  
+  /* Typography scaling for large screens */
+  h1 { font-size: 4rem; } /* Even larger for big screens */
+  
+  /* Grid system - 5+ columns */
+  .grid-xl-5 {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  
+  .grid-xl-6 {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  
+  /* Responsive utilities */
+  .xl\:block {
+    display: block;
+  }
+  
+  .xl\:hidden {
+    display: none;
+  }
+  
+  /* Spacing for large screens */
+  .xl\:p-16 {
+    padding: var(--space-16);
+  }
+}
+
+/* ===================================
+   RESPONSIVE NAVIGATION
+   =================================== */
+
+/* Mobile navigation (hamburger menu) */
+@media (max-width: 47.9375rem) {
+  .nav-toggle {
+    display: flex !important;
+  }
+  
+  .nav-menu {
+    display: none;
+  }
+  
+  .nav-container {
+    padding: var(--space-3) var(--space-4);
+  }
+  
+  .nav-logo {
+    font-size: var(--font-size-lg);
+  }
+}
+
+/* Desktop navigation */
+@media (min-width: 48rem) {
+  .nav-toggle {
+    display: none !important;
+  }
+  
+  .nav-menu {
+    display: flex !important;
+  }
+  
+  .nav-container {
+    padding: var(--space-4) var(--space-6);
+  }
+  
+  /* Ensure mobile menu is hidden on desktop */
+  .nav-menu.mobile-open {
+    position: static;
+    background: none;
+    backdrop-filter: none;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: var(--space-8);
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    z-index: auto;
+  }
+  
+  .nav-menu.mobile-open .nav-link {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    padding: var(--space-2) 0;
+    transform: none;
+    opacity: 1;
+    animation: none;
+  }
+}
+
+/* ===================================
+   RESPONSIVE IMAGES
+   =================================== */
+
+/* Responsive image containers */
+.img-responsive {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Profile images */
+.profile-img {
+  width: 200px;
+  height: 200px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+}
+
+@media (min-width: 48rem) {
+  .profile-img {
+    width: 250px;
+    height: 250px;
+  }
+}
+
+@media (min-width: 64rem) {
+  .profile-img {
+    width: 300px;
+    height: 300px;
+  }
+}
+
+/* ===================================
+   RESPONSIVE TEXT ALIGNMENT
+   =================================== */
+
+/* Mobile-first text alignment */
+.text-mobile-center {
+  text-align: center;
+}
+
+@media (min-width: 48rem) {
+  .text-mobile-center {
+    text-align: left;
+  }
+}
+
+/* ===================================
+   RESPONSIVE SPACING UTILITIES
+   =================================== */
+
+/* Mobile spacing */
+.mobile-spacing {
+  padding: var(--space-4);
+}
+
+@media (min-width: 40rem) {
+  .mobile-spacing {
+    padding: var(--space-6);
+  }
+}
+
+@media (min-width: 48rem) {
+  .mobile-spacing {
+    padding: var(--space-8);
+  }
+}
+
+@media (min-width: 64rem) {
+  .mobile-spacing {
+    padding: var(--space-12);
+  }
+}
+
+/* ===================================
+   PRINT STYLES
+   =================================== */
+
+@media print {
+  * {
+    background: transparent !important;
+    color: black !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  
+  body {
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+}/*
+ ===================================
+   HERO SECTION RESPONSIVE STYLES
+   =================================== */
+
+/* Mobile hero styles (320px+) */
+.hero-section {
+  min-height: 100vh;
+  padding-top: 60px; /* Smaller header on mobile */
+}
+
+.hero-container {
+  padding: 0 var(--space-4);
+}
+
+.hero-title {
+  font-size: var(--font-size-3xl);
+  margin-bottom: var(--space-3);
+}
+
+.hero-subtitle {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-2);
+}
+
+.hero-description {
+  font-size: var(--font-size-base);
+  margin-bottom: var(--space-6);
+}
+
+.hero-cta {
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+}
+
+.cta-button {
+  min-width: 200px;
+  padding: var(--space-3) var(--space-4);
+}
+
+/* Geometric shapes - mobile */
+.geometric-shapes .shape {
+  display: none; /* Hide on mobile for performance */
+}
+
+.particle-canvas {
+  opacity: 0.3; /* Reduce opacity on mobile */
+}
+
+/* ===================================
+   SMALL TABLETS (640px+)
+   =================================== */
+
+@media (min-width: 40rem) {
+  .hero-section {
+    padding-top: 70px;
+  }
+  
+  .hero-container {
+    padding: 0 var(--space-6);
+  }
+  
+  .hero-title {
+    font-size: var(--font-size-4xl);
+    margin-bottom: var(--space-4);
+  }
+  
+  .hero-subtitle {
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--space-3);
+  }
+  
+  .hero-description {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--space-8);
+  }
+  
+  .hero-cta {
+    flex-direction: row;
+    gap: var(--space-4);
+    margin-bottom: var(--space-12);
+  }
+  
+  .cta-button {
+    min-width: 160px;
+  }
+  
+  /* Show some geometric shapes */
+  .geometric-shapes .shape-1,
+  .geometric-shapes .shape-2 {
+    display: block;
+  }
+  
+  .particle-canvas {
+    opacity: 0.4;
+  }
+}
+
+/* ===================================
+   LARGE TABLETS (768px+)
+   =================================== */
+
+@media (min-width: 48rem) {
+  .hero-section {
+    padding-top: 80px;
+  }
+  
+  .hero-container {
+    max-width: 700px;
+    padding: 0 var(--space-8);
+  }
+  
+  .hero-title {
+    font-size: var(--font-size-5xl);
+    margin-bottom: var(--space-4);
+  }
+  
+  .hero-subtitle {
+    font-size: var(--font-size-2xl);
+  }
+  
+  .hero-description {
+    font-size: var(--font-size-xl);
+  }
+  
+  /* Show more geometric shapes */
+  .geometric-shapes .shape {
+    display: block;
+  }
+  
+  .particle-canvas {
+    opacity: 0.5;
+  }
+  
+  /* Adjust shape sizes for tablet */
+  .shape-1 {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .shape-2 {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .shape-3 {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .shape-4 {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+/* ===================================
+   DESKTOP (1024px+)
+   =================================== */
+
+@media (min-width: 64rem) {
+  .hero-container {
+    max-width: 800px;
+  }
+  
+  .hero-title {
+    font-size: 3.5rem; /* Custom size for desktop */
+    line-height: 1.1;
+  }
+  
+  .hero-subtitle {
+    font-size: var(--font-size-2xl);
+  }
+  
+  .hero-description {
+    font-size: var(--font-size-xl);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .cta-button {
+    min-width: 180px;
+    padding: var(--space-4) var(--space-8);
+  }
+  
+  .particle-canvas {
+    opacity: 0.6;
+  }
+  
+  /* Full size geometric shapes */
+  .shape-1 {
+    width: 200px;
+    height: 200px;
+  }
+  
+  .shape-2 {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .shape-3 {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .shape-4 {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+/* ===================================
+   LARGE DESKTOP (1280px+)
+   =================================== */
+
+@media (min-width: 80rem) {
+  .hero-container {
+    max-width: 900px;
+  }
+  
+  .hero-title {
+    font-size: 4rem;
+  }
+  
+  .hero-subtitle {
+    font-size: var(--font-size-3xl);
+  }
+  
+  .hero-description {
+    font-size: var(--font-size-2xl);
+  }
+  
+  .cta-button {
+    min-width: 200px;
+    padding: var(--space-4) var(--space-12);
+  }
+  
+  /* Larger geometric shapes for big screens */
+  .shape-1 {
+    width: 250px;
+    height: 250px;
+  }
+  
+  .shape-2 {
+    width: 180px;
+    height: 180px;
+  }
+  
+  .shape-3 {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .shape-4 {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+/* ===================================
+   ULTRA-WIDE SCREENS (1440px+)
+   =================================== */
+
+@media (min-width: 90rem) {
+  .hero-container {
+    max-width: 1000px;
+  }
+  
+  .hero-title {
+    font-size: 4.5rem;
+  }
+}
+
+/* ===================================
+   LANDSCAPE MOBILE ORIENTATION
+   =================================== */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero-section {
+    min-height: auto;
+    padding: var(--space-8) 0;
+  }
+  
+  .hero-title {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--space-2);
+  }
+  
+  .hero-subtitle {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--space-2);
+  }
+  
+  .hero-description {
+    font-size: var(--font-size-base);
+    margin-bottom: var(--space-4);
+  }
+  
+  .hero-cta {
+    margin-bottom: var(--space-4);
+  }
+  
+  .hero-scroll-indicator {
+    display: none;
+  }
+  
+  .geometric-shapes .shape {
+    display: none;
+  }
+}
+
+/* ===================================
+   HIGH DPI / RETINA DISPLAYS
+   =================================== */
+
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .particle-canvas {
+    /* Optimize particle rendering for high DPI */
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* ===================================
+   REDUCED MOTION RESPONSIVE
+   =================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-section {
+    /* Ensure content is visible immediately */
+  }
+  
+  .particle-canvas {
+    display: none;
+  }
+  
+  .geometric-shapes {
+    display: none;
+  }
+  
+  .hero-scroll-indicator {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ===================================
+   TOUCH DEVICE OPTIMIZATIONS
+   =================================== */
+
+@media (hover: none) and (pointer: coarse) {
+  .cta-button {
+    /* Larger touch targets */
+    min-height: 48px;
+    padding: var(--space-3) var(--space-6);
+  }
+  
+  .cta-button:hover {
+    /* Remove hover effects on touch devices */
+    transform: none;
+    box-shadow: var(--shadow-soft);
+  }
+  
+  .particle-canvas {
+    /* Reduce particle count on touch devices for performance */
+    opacity: 0.3;
+  }
+}
+/* ===
+================================
+   ABOUT SECTION RESPONSIVE STYLES
+   =================================== */
+
+/* Mobile styles (320px+) */
+.about-content {
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  text-align: center;
+}
+
+.profile-img {
+  width: 220px;
+  height: 220px;
+}
+
+.details-grid {
+  grid-template-columns: 1fr;
+}
+
+.hobbies-list {
+  grid-template-columns: 1fr;
+}
+
+.education-meta {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.typewriter-text {
+  font-size: var(--font-size-base);
+  white-space: normal;
+  animation: none;
+  border-right: none;
+}
+
+/* Small tablets (640px+) */
+@media (min-width: 40rem) {
+  .profile-img {
+    width: 250px;
+    height: 250px;
+  }
+  
+  .details-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .hobbies-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .education-meta {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .typewriter-text {
+    font-size: var(--font-size-lg);
+    white-space: nowrap;
+    animation: typing 3s steps(40, end) 1s both, blink-caret 0.75s step-end infinite 1s;
+    border-right: 2px solid var(--accent-color);
+  }
+}
+
+/* Large tablets (768px+) */
+@media (min-width: 48rem) {
+  .about-content {
+    grid-template-columns: 300px 1fr;
+    gap: var(--space-12);
+    text-align: left;
+    align-items: start;
+  }
+  
+  .profile-img {
+    width: 280px;
+    height: 280px;
+  }
+  
+  .about-image-container {
+    justify-content: flex-start;
+    position: sticky;
+    top: 100px;
+  }
+  
+  .details-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .hobbies-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop (1024px+) */
+@media (min-width: 64rem) {
+  .about-content {
+    grid-template-columns: 350px 1fr;
+    gap: var(--space-16);
+  }
+  
+  .profile-img {
+    width: 320px;
+    height: 320px;
+  }
+  
+  .details-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .hobbies-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .about-text {
+    gap: var(--space-12);
+  }
+}
+
+/* Large desktop (1280px+) */
+@media (min-width: 80rem) {
+  .about-content {
+    grid-template-columns: 400px 1fr;
+    gap: var(--space-20);
+  }
+  
+  .profile-img {
+    width: 350px;
+    height: 350px;
+  }
+  
+  .details-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .detail-item-full {
+    grid-column: 1 / -1;
+  }
+  
+  .hobbies-list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .image-border-animation {
+    animation: none;
+  }
+  
+  .typewriter-text {
+    animation: none;
+    border-right: none;
+    white-space: normal;
+  }
+  
+  .about-image:hover .profile-img {
+    transform: none;
+  }
+  
+  .education-card:hover {
+    transform: none;
+  }
+  
+  .detail-item:hover {
+    transform: none;
+  }
+  
+  .hobby-item:hover {
+    transform: none;
+  }
+  
+  .language-tag:hover {
+    transform: none;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .image-overlay {
+    opacity: 0.8;
+  }
+  
+  .overlay-content {
+    transform: translateY(0);
+  }
+  
+  .about-image:hover .profile-img {
+    transform: none;
+  }
+  
+  .education-card:hover {
+    transform: none;
+  }
+  
+  .detail-item:hover {
+    transform: none;
+  }
+  
+  .hobby-item:hover {
+    transform: none;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .education-card,
+  .personal-details,
+  .career-objective,
+  .hobbies-section {
+    border-color: var(--text-secondary);
+  }
+  
+  .detail-item,
+  .hobby-item {
+    border: 1px solid var(--text-muted);
+  }
+}
+
+/* ===================================
+   SKILLS SECTION RESPONSIVE STYLES
+   =================================== */
+
+/* Mobile styles (320px+) */
+.skills-grid {
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+.skill-category {
+  padding: var(--space-6);
+}
+
+.category-icon {
+  width: 50px;
+  height: 50px;
+}
+
+.category-icon .icon {
+  font-size: var(--font-size-xl);
+}
+
+.skill-item {
+  padding: var(--space-3);
+}
+
+.skill-bar {
+  height: 6px;
+}
+
+/* Small tablets (640px+) */
+@media (min-width: 40rem) {
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-8);
+  }
+  
+  .skill-category {
+    padding: var(--space-8);
+  }
+  
+  .category-icon {
+    width: 55px;
+    height: 55px;
+  }
+  
+  .skill-bar {
+    height: 8px;
+  }
+}
+
+/* Large tablets (768px+) */
+@media (min-width: 48rem) {
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .category-icon {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .category-icon .icon {
+    font-size: var(--font-size-2xl);
+  }
+}
+
+/* Desktop (1024px+) */
+@media (min-width: 64rem) {
+  .skills-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Large desktop (1280px+) */
+@media (min-width: 80rem) {
+  .skills-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-12);
+  }
+}
+
+/* ===================================
+   PROJECTS SECTION RESPONSIVE STYLES
+   =================================== */
+
+/* Mobile styles (320px+) */
+.projects-grid {
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+.project-card {
+  margin-bottom: var(--space-4);
+}
+
+.project-image {
+  height: 200px;
+}
+
+.project-content {
+  padding: var(--space-4);
+}
+
+.project-title {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-2);
+}
+
+.project-description {
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--space-3);
+}
+
+.tech-tags {
+  gap: var(--space-1);
+}
+
+.tech-tag {
+  font-size: var(--font-size-xs);
+  padding: var(--space-1) var(--space-2);
+}
+
+.project-links {
+  gap: var(--space-2);
+}
+
+/* Small tablets (640px+) */
+@media (min-width: 40rem) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-8);
+  }
+  
+  .project-image {
+    height: 220px;
+  }
+  
+  .project-content {
+    padding: var(--space-6);
+  }
+  
+  .project-title {
+    font-size: var(--font-size-xl);
+  }
+  
+  .project-description {
+    font-size: var(--font-size-base);
+  }
+  
+  .tech-tag {
+    font-size: var(--font-size-sm);
+    padding: var(--space-2) var(--space-3);
+  }
+}
+
+/* Large tablets (768px+) */
+@media (min-width: 48rem) {
+  .project-image {
+    height: 250px;
+  }
+}
+
+/* Desktop (1024px+) */
+@media (min-width: 64rem) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-12);
+  }
+  
+  .project-image {
+    height: 280px;
+  }
+}
+
+/* Large desktop (1280px+) */
+@media (min-width: 80rem) {
+  .projects-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .project-image {
+    height: 250px;
+  }
+}
+
+/* ===================================
+   CONTACT SECTION RESPONSIVE STYLES
+   =================================== */
+
+/* Mobile styles (320px+) */
+.contact-content {
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+}
+
+.contact-info {
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.contact-card {
+  padding: var(--space-4);
+  text-align: center;
+}
+
+.contact-icon {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto var(--space-3);
+}
+
+.contact-form {
+  padding: var(--space-6);
+}
+
+.form-group {
+  margin-bottom: var(--space-4);
+}
+
+.form-input,
+.form-textarea {
+  padding: var(--space-3);
+  font-size: var(--font-size-base);
+}
+
+.submit-button {
+  width: 100%;
+  padding: var(--space-3) var(--space-6);
+}
+
+/* Small tablets (640px+) */
+@media (min-width: 40rem) {
+  .contact-info {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+  }
+  
+  .contact-card {
+    padding: var(--space-6);
+  }
+  
+  .contact-icon {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .contact-form {
+    padding: var(--space-8);
+  }
+  
+  .submit-button {
+    width: auto;
+    min-width: 200px;
+  }
+}
+
+/* Large tablets (768px+) */
+@media (min-width: 48rem) {
+  .contact-content {
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--space-12);
+    align-items: start;
+  }
+  
+  .contact-info {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Desktop (1024px+) */
+@media (min-width: 64rem) {
+  .contact-content {
+    grid-template-columns: 1fr 1.5fr;
+    gap: var(--space-16);
+  }
+  
+  .contact-card {
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+  
+  .contact-icon {
+    margin: 0;
+    flex-shrink: 0;
+  }
+}
+
+/* ===================================
+   TOUCH DEVICE OPTIMIZATIONS
+   =================================== */
+
+@media (hover: none) and (pointer: coarse) {
+  /* Larger touch targets */
+  .nav-link {
+    padding: var(--space-3) var(--space-4);
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  
+  .cta-button {
+    min-height: 48px;
+    padding: var(--space-3) var(--space-6);
+  }
+  
+  .skill-item {
+    min-height: 60px;
+    padding: var(--space-4);
+  }
+  
+  .project-card {
+    /* Remove hover effects on touch devices */
+  }
+  
+  .project-card:hover {
+    transform: none;
+    box-shadow: var(--shadow-card);
+  }
+  
+  .contact-card {
+    min-height: 80px;
+    padding: var(--space-4);
+  }
+  
+  /* Improve form inputs for touch */
+  .form-input,
+  .form-textarea {
+    min-height: 48px;
+    padding: var(--space-3) var(--space-4);
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+  
+  .submit-button {
+    min-height: 48px;
+  }
+  
+  /* Remove hover states that don't work on touch */
+  .skill-category:hover {
+    transform: none;
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: none;
+  }
+  
+  .hobby-item:hover,
+  .detail-item:hover,
+  .language-tag:hover {
+    transform: none;
+  }
+}
+
+/* ===================================
+   DEVICE-SPECIFIC OPTIMIZATIONS
+   =================================== */
+
+/* iOS Safari specific fixes */
+@supports (-webkit-touch-callout: none) {
+  .hero-section {
+    /* Fix for iOS viewport height issues */
+    min-height: -webkit-fill-available;
+  }
+  
+  .form-input,
+  .form-textarea {
+    /* Prevent zoom on focus */
+    font-size: 16px;
+  }
+}
+
+/* Android Chrome specific fixes */
+@media screen and (-webkit-min-device-pixel-ratio: 0) {
+  .nav-menu.mobile-open {
+    /* Better backdrop blur support */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+}
+
+/* ===================================
+   ULTRA-WIDE AND LARGE SCREENS
+   =================================== */
+
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1400px;
+  }
+  
+  .hero-title {
+    font-size: 4.5rem;
+  }
+  
+  .section-title {
+    font-size: var(--font-size-4xl);
+  }
+  
+  .skills-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .projects-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1920px) {
+  .container {
+    max-width: 1600px;
+  }
+  
+  .hero-title {
+    font-size: 5rem;
+  }
+  
+  .skills-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* ===================================
+   ACCESSIBILITY IMPROVEMENTS
+   =================================== */
+
+/* Focus indicators for keyboard navigation */
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:focus-visible,
+  .cta-button:focus-visible,
+  .contact-card:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+  }
+}
+
+/* High contrast mode improvements */
+@media (prefers-contrast: high) {
+  .skill-bar {
+    border: 1px solid var(--text-secondary);
+  }
+  
+  .tech-tag {
+    border: 1px solid var(--accent-color);
+  }
+  
+  .project-card,
+  .contact-card {
+    border: 2px solid var(--text-secondary);
+  }
+}
+
+/* Reduced motion improvements */
+@media (prefers-reduced-motion: reduce) {
+  .skill-category:hover,
+  .project-card:hover,
+  .contact-card:hover {
+    transform: none;
+  }
+  
+  .particle-canvas {
+    display: none;
+  }
+  
+  .geometric-shapes {
+    display: none;
+  }
+}
+
+/* ===================================
+   PRINT STYLES
+   =================================== */
+
+@media print {
+  .header,
+  .hero-scroll-indicator,
+  .particle-canvas,
+  .geometric-shapes {
+    display: none !important;
+  }
+  
+  .hero-section {
+    min-height: auto;
+    padding: var(--space-8) 0;
+  }
+  
+  .section {
+    padding: var(--space-6) 0;
+    page-break-inside: avoid;
+  }
+  
+  .project-card,
+  .skill-category,
+  .contact-card {
+    page-break-inside: avoid;
+    border: 1px solid #ccc;
+  }
+  
+  .container {
+    max-width: none;
+    padding: 0;
+  }
+}

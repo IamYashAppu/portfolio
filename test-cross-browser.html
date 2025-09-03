@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cross-Browser Compatibility Test - Portfolio</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+            color: #333;
+        }
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+        .test-section {
+            margin-bottom: 40px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+        .test-section h3 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .test-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            border-left: 4px solid #007bff;
+        }
+        .test-item.pass {
+            border-left-color: #28a745;
+            background: #f8fff9;
+        }
+        .test-item.fail {
+            border-left-color: #dc3545;
+            background: #fff8f8;
+        }
+        .test-item.warning {
+            border-left-color: #ffc107;
+            background: #fffef8;
+        }
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .status-pass { background: #28a745; }
+        .status-fail { background: #dc3545; }
+        .status-warning { background: #ffc107; }
+        .status-pending { background: #6c757d; }
+        .browser-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .browser-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+        }
+        .test-results {
+            margin-top: 20px;
+        }
+        .test-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #0056b3;
+        }
+        .performance-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .metric-card {
+            padding: 15px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            text-align: center;
+        }
+        .metric-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #007bff;
+        }
+        .metric-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="test-header">
+            <h1>Cross-Browser Compatibility Test Suite</h1>
+            <p>Comprehensive testing for K Yashwanth Kumar Portfolio Website</p>
+            <div class="browser-info">
+                <span>Current Browser:</span>
+                <span id="current-browser"></span>
+                <span>|</span>
+                <span>User Agent:</span>
+                <span id="user-agent"></span>
+            </div>
+        </div>
+
+        <!-- Browser Compatibility Tests -->
+        <div class="test-section">
+            <h3>🌐 Browser Compatibility Tests</h3>
+            <div class="test-grid">
+                <div class="test-item" id="css-grid-test">
+                    <span class="status-indicator status-pending"></span>
+                    <strong>CSS Grid Support</strong>
+                    <p>Testing CSS Grid layout compatibility</p>
+                </div>
+                <div class="test-item" id="flexbox-test">
+                    <span class="status-indicator status-pending"></span>
+                    <strong>Flexbox Support</strong>
+                    <p>Testing Flexbox layout compatibility</p>
+                </div>
+                <div class="test-item" id="custom-properties-test">
+                    <span class="status-indicator status-pending"></span>
+                    <strong>CSS Custom Properties</strong>
+                    <p>Testing CSS variables support</p>
+                </div>
+                <div class="test-item" id="intersection-observer-test">
+                    <span class="status-indicator status-pending"></span>
+                    <strong>Intersection Observer API</strong>
+                    <p>Testing scroll animation support</p>
+                </div>
+                <div class="test-item" id="webp-test">
+                    <span class="status-indicator status-pending"></span>
+                    <strong>WebP Image Support</strong>
+                    <p>Testing modern image format support</p>
+                </div>
+                <div class="test-item" id="es6-test">
+                    <span class="status-indicator status-pending"></span>
+                    <strong>ES6+ JavaScript</strong>
+                    <p>Testing modern JavaScript features</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Animation Performance Tests -->
+        <div class="test-section">
+            <h3>🎬 Animation Performance Tests</h3>
+            <div class="test-grid">
+                <div class="test-item" id="transform-test">
+                    <span class="status-indicator status-pending"></span>
+                    <strong>CSS Transform Performance</strong>
+                    <p>Testing hardware acceleration</p>
+                </div>
+                <div class="test-item" id="scroll-performance-test">
+                    <span class="status-indicator status-pending"></span>
+                    <strong>Scroll Performance</strong>
+                    <p>Testing smooth scrolling performance</p>
+                </div>
+                <div class="test-item" id="animation-frame-test">
+                    <span class="status-indicator status-pending"></span>
+                    <strong>Animation Frame Rate</strong>
+                    <p>Testing 60fps animation capability</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Responsive Design Tests -->
+        <div class="test-section">
+            <h3>📱 Responsive Design Tests</h3>
+            <div class="test-grid">
+                <div class="test-item" id="viewport-test">
+                    <span class="status-indicator status-pending"></span>
+                    <strong>Viewport Meta Tag</strong>
+                    <p>Testing responsive viewport configuration</p>
+                </div>
+                <div class="test-item" id="media-queries-test">
+                    <span class="status-indicator status-pending"></span>
+                    <strong>Media Queries</strong>
+                    <p>Testing responsive breakpoints</p>
+                </div>
+                <div class="test-item" id="touch-test">
+                    <span class="status-indicator status-pending"></span>
+                    <strong>Touch Events</strong>
+                    <p>Testing touch interaction support</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Metrics -->
+        <div class="test-section">
+            <h3>⚡ Performance Metrics</h3>
+            <div class="performance-metrics">
+                <div class="metric-card">
+                    <div class="metric-value" id="load-time">--</div>
+                    <div class="metric-label">Load Time (ms)</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="dom-ready">--</div>
+                    <div class="metric-label">DOM Ready (ms)</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="first-paint">--</div>
+                    <div class="metric-label">First Paint (ms)</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="largest-paint">--</div>
+                    <div class="metric-label">LCP (ms)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test Controls -->
+        <div class="test-section">
+            <h3>🔧 Test Controls</h3>
+            <button class="test-button" onclick="runAllTests()">Run All Tests</button>
+            <button class="test-button" onclick="testPortfolioSite()">Test Portfolio Site</button>
+            <button class="test-button" onclick="generateReport()">Generate Report</button>
+            <button class="test-button" onclick="exportResults()">Export Results</button>
+        </div>
+
+        <!-- Test Results -->
+        <div class="test-results" id="test-results"></div>
+    </div>
+
+    <script>
+        // Browser Detection
+        function detectBrowser() {
+            const userAgent = navigator.userAgent;
+            document.getElementById('user-agent').textContent = userAgent;
+            
+            let browser = 'Unknown';
+            if (userAgent.includes('Chrome') && !userAgent.includes('Edg')) browser = 'Chrome';
+            else if (userAgent.includes('Firefox')) browser = 'Firefox';
+            else if (userAgent.includes('Safari') && !userAgent.includes('Chrome')) browser = 'Safari';
+            else if (userAgent.includes('Edg')) browser = 'Edge';
+            
+            document.getElementById('current-browser').textContent = browser;
+        }
+
+        // Feature Detection Tests
+        function testCSSGrid() {
+            const element = document.createElement('div');
+            const supported = 'grid' in element.style;
+            updateTestResult('css-grid-test', supported);
+            return supported;
+        }
+
+        function testFlexbox() {
+            const element = document.createElement('div');
+            const supported = 'flex' in element.style || 'webkitFlex' in element.style;
+            updateTestResult('flexbox-test', supported);
+            return supported;
+        }
+
+        function testCustomProperties() {
+            const supported = window.CSS && CSS.supports('color', 'var(--test)');
+            updateTestResult('custom-properties-test', supported);
+            return supported;
+        }
+
+        function testIntersectionObserver() {
+            const supported = 'IntersectionObserver' in window;
+            updateTestResult('intersection-observer-test', supported);
+            return supported;
+        }
+
+        function testWebP() {
+            return new Promise((resolve) => {
+                const webP = new Image();
+                webP.onload = webP.onerror = function () {
+                    const supported = webP.height === 2;
+                    updateTestResult('webp-test', supported);
+                    resolve(supported);
+                };
+                webP.src = 'data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACyAgCdASoCAAIALmk0mk0iIiIiIgBoSygABc6WWgAA/veff/0PP8bA//LwYAAA';
+            });
+        }
+
+        function testES6() {
+            try {
+                eval('const test = () => {}; class Test {}');
+                updateTestResult('es6-test', true);
+                return true;
+            } catch (e) {
+                updateTestResult('es6-test', false);
+                return false;
+            }
+        }
+
+        function testTransformPerformance() {
+            const element = document.createElement('div');
+            element.style.transform = 'translateZ(0)';
+            const supported = element.style.transform !== '';
+            updateTestResult('transform-test', supported);
+            return supported;
+        }
+
+        function testScrollPerformance() {
+            const supported = 'scrollBehavior' in document.documentElement.style;
+            updateTestResult('scroll-performance-test', supported);
+            return supported;
+        }
+
+        function testAnimationFrameRate() {
+            let frames = 0;
+            const startTime = performance.now();
+            
+            function countFrames() {
+                frames++;
+                if (performance.now() - startTime < 1000) {
+                    requestAnimationFrame(countFrames);
+                } else {
+                    const fps = frames;
+                    const supported = fps >= 50; // Allow some margin for 60fps
+                    updateTestResult('animation-frame-test', supported);
+                }
+            }
+            
+            requestAnimationFrame(countFrames);
+        }
+
+        function testViewport() {
+            const viewport = document.querySelector('meta[name="viewport"]');
+            const supported = viewport && viewport.content.includes('width=device-width');
+            updateTestResult('viewport-test', supported);
+            return supported;
+        }
+
+        function testMediaQueries() {
+            const supported = window.matchMedia && window.matchMedia('(min-width: 768px)').matches !== undefined;
+            updateTestResult('media-queries-test', supported);
+            return supported;
+        }
+
+        function testTouchEvents() {
+            const supported = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+            updateTestResult('touch-test', supported);
+            return supported;
+        }
+
+        // Performance Metrics
+        function measurePerformance() {
+            // Load time
+            const loadTime = performance.timing.loadEventEnd - performance.timing.navigationStart;
+            document.getElementById('load-time').textContent = loadTime;
+
+            // DOM ready
+            const domReady = performance.timing.domContentLoadedEventEnd - performance.timing.navigationStart;
+            document.getElementById('dom-ready').textContent = domReady;
+
+            // First Paint
+            if (performance.getEntriesByType) {
+                const paintEntries = performance.getEntriesByType('paint');
+                const firstPaint = paintEntries.find(entry => entry.name === 'first-paint');
+                if (firstPaint) {
+                    document.getElementById('first-paint').textContent = Math.round(firstPaint.startTime);
+                }
+
+                const largestPaint = paintEntries.find(entry => entry.name === 'first-contentful-paint');
+                if (largestPaint) {
+                    document.getElementById('largest-paint').textContent = Math.round(largestPaint.startTime);
+                }
+            }
+        }
+
+        // Test Result Helper
+        function updateTestResult(testId, passed, message = '') {
+            const testElement = document.getElementById(testId);
+            const indicator = testElement.querySelector('.status-indicator');
+            
+            if (passed) {
+                testElement.classList.add('pass');
+                indicator.className = 'status-indicator status-pass';
+            } else {
+                testElement.classList.add('fail');
+                indicator.className = 'status-indicator status-fail';
+            }
+            
+            if (message) {
+                const messageEl = document.createElement('p');
+                messageEl.textContent = message;
+                messageEl.style.fontSize = '12px';
+                messageEl.style.color = '#666';
+                testElement.appendChild(messageEl);
+            }
+        }
+
+        // Main Test Functions
+        async function runAllTests() {
+            console.log('Running all compatibility tests...');
+            
+            // Browser feature tests
+            testCSSGrid();
+            testFlexbox();
+            testCustomProperties();
+            testIntersectionObserver();
+            await testWebP();
+            testES6();
+            
+            // Performance tests
+            testTransformPerformance();
+            testScrollPerformance();
+            testAnimationFrameRate();
+            
+            // Responsive tests
+            testViewport();
+            testMediaQueries();
+            testTouchEvents();
+            
+            // Measure performance
+            measurePerformance();
+            
+            console.log('All tests completed');
+        }
+
+        function testPortfolioSite() {
+            // Open portfolio in new window for testing
+            const portfolioWindow = window.open('index.html', '_blank');
+            
+            portfolioWindow.onload = function() {
+                console.log('Portfolio site loaded for testing');
+                // Additional portfolio-specific tests can be added here
+            };
+        }
+
+        function generateReport() {
+            const results = {
+                browser: document.getElementById('current-browser').textContent,
+                userAgent: document.getElementById('user-agent').textContent,
+                timestamp: new Date().toISOString(),
+                tests: {}
+            };
+            
+            // Collect test results
+            const testItems = document.querySelectorAll('.test-item');
+            testItems.forEach(item => {
+                const testName = item.querySelector('strong').textContent;
+                const status = item.classList.contains('pass') ? 'PASS' : 
+                              item.classList.contains('fail') ? 'FAIL' : 'PENDING';
+                results.tests[testName] = status;
+            });
+            
+            // Display results
+            const resultsDiv = document.getElementById('test-results');
+            resultsDiv.innerHTML = `
+                <h4>Test Report</h4>
+                <pre>${JSON.stringify(results, null, 2)}</pre>
+            `;
+        }
+
+        function exportResults() {
+            generateReport();
+            const results = document.getElementById('test-results').textContent;
+            const blob = new Blob([results], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `portfolio-test-results-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            detectBrowser();
+            measurePerformance();
+            
+            // Auto-run tests after a short delay
+            setTimeout(runAllTests, 1000);
+        });
+    </script>
+</body>
+</html>

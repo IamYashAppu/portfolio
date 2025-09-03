@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Debug - Display Issues</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+            color: #333;
+        }
+        .debug-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .debug-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+        .debug-section h3 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        .status-good { color: #28a745; }
+        .status-error { color: #dc3545; }
+        .status-warning { color: #ffc107; }
+        .code-block {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        .fix-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .fix-button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="debug-container">
+        <h1>🔧 Portfolio Display Debug Tool</h1>
+        <p>This tool helps diagnose and fix display issues with the portfolio website.</p>
+        
+        <div class="debug-section">
+            <h3>🔍 CSS Files Status</h3>
+            <div id="css-status">Checking CSS files...</div>
+        </div>
+        
+        <div class="debug-section">
+            <h3>📜 JavaScript Files Status</h3>
+            <div id="js-status">Checking JavaScript files...</div>
+        </div>
+        
+        <div class="debug-section">
+            <h3>🏗️ HTML Structure Check</h3>
+            <div id="html-status">Checking HTML structure...</div>
+        </div>
+        
+        <div class="debug-section">
+            <h3>🎨 Computed Styles Check</h3>
+            <div id="styles-status">Checking computed styles...</div>
+        </div>
+        
+        <div class="debug-section">
+            <h3>🔧 Quick Fixes</h3>
+            <button class="fix-button" onclick="clearCache()">Clear Browser Cache</button>
+            <button class="fix-button" onclick="reloadCSS()">Reload CSS Files</button>
+            <button class="fix-button" onclick="checkConsoleErrors()">Check Console Errors</button>
+            <button class="fix-button" onclick="testPortfolioSite()">Test Portfolio Site</button>
+        </div>
+        
+        <div class="debug-section">
+            <h3>📋 Diagnostic Results</h3>
+            <div id="diagnostic-results">
+                <p>Click "Run Full Diagnostic" to start analysis...</p>
+                <button class="fix-button" onclick="runFullDiagnostic()">Run Full Diagnostic</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class PortfolioDebugger {
+            constructor() {
+                this.issues = [];
+                this.fixes = [];
+            }
+            
+            async checkCSSFiles() {
+                const cssFiles = [
+                    'css/main.css',
+                    'css/animations.css',
+                    'css/responsive.css',
+                    'css/accessibility.css',
+                    'css/performance.css'
+                ];
+                
+                let status = '';
+                let allLoaded = true;
+                
+                for (const file of cssFiles) {
+                    try {
+                        const response = await fetch(file);
+                        if (response.ok) {
+                            status += `<div class="status-good">✅ ${file} - Loaded successfully</div>`;
+                        } else {
+                            status += `<div class="status-error">❌ ${file} - Failed to load (${response.status})</div>`;
+                            allLoaded = false;
+                            this.issues.push(`CSS file ${file} failed to load`);
+                        }
+                    } catch (error) {
+                        status += `<div class="status-error">❌ ${file} - Network error</div>`;
+                        allLoaded = false;
+                        this.issues.push(`CSS file ${file} network error: ${error.message}`);
+                    }
+                }
+                
+                document.getElementById('css-status').innerHTML = status;
+                return allLoaded;
+            }
+            
+            async checkJSFiles() {
+                const jsFiles = [
+                    'js/main.js',
+                    'js/animations.js',
+                    'js/projects.js',
+                    'js/accessibility.js',
+                    'js/performance.js'
+                ];
+                
+                let status = '';
+                let allLoaded = true;
+                
+                for (const file of jsFiles) {
+                    try {
+                        const response = await fetch(file);
+                        if (response.ok) {
+                            status += `<div class="status-good">✅ ${file} - Loaded successfully</div>`;
+                        } else {
+                            status += `<div class="status-error">❌ ${file} - Failed to load (${response.status})</div>`;
+                            allLoaded = false;
+                            this.issues.push(`JavaScript file ${file} failed to load`);
+                        }
+                    } catch (error) {
+                        status += `<div class="status-error">❌ ${file} - Network error</div>`;
+                        allLoaded = false;
+                        this.issues.push(`JavaScript file ${file} network error: ${error.message}`);
+                    }
+                }
+                
+                document.getElementById('js-status').innerHTML = status;
+                return allLoaded;
+            }
+            
+            checkHTMLStructure() {
+                const portfolioWindow = window.open('index.html', '_blank');
+                
+                portfolioWindow.onload = () => {
+                    const doc = portfolioWindow.document;
+                    let status = '';
+                    
+                    // Check for main sections
+                    const sections = ['home', 'about', 'skills', 'projects', 'contact'];
+                    sections.forEach(sectionId => {
+                        const section = doc.getElementById(sectionId);
+                        if (section) {
+                            const isVisible = window.getComputedStyle(section).display !== 'none';
+                            status += `<div class="${isVisible ? 'status-good' : 'status-error'}">
+                                ${isVisible ? '✅' : '❌'} Section #${sectionId} - ${isVisible ? 'Visible' : 'Hidden'}
+                            </div>`;
+                            
+                            if (!isVisible) {
+                                this.issues.push(`Section ${sectionId} is hidden`);
+                            }
+                        } else {
+                            status += `<div class="status-error">❌ Section #${sectionId} - Not found</div>`;
+                            this.issues.push(`Section ${sectionId} not found in HTML`);
+                        }
+                    });
+                    
+                    // Check navigation
+                    const nav = doc.querySelector('.nav-menu');
+                    if (nav) {
+                        status += `<div class="status-good">✅ Navigation menu - Found</div>`;
+                    } else {
+                        status += `<div class="status-error">❌ Navigation menu - Not found</div>`;
+                        this.issues.push('Navigation menu not found');
+                    }
+                    
+                    document.getElementById('html-status').innerHTML = status;
+                    
+                    // Close the test window after a delay
+                    setTimeout(() => {
+                        portfolioWindow.close();
+                    }, 3000);
+                };
+            }
+            
+            checkComputedStyles() {
+                // This will check styles on the current page
+                let status = '';
+                
+                // Check if CSS custom properties are working
+                const testElement = document.createElement('div');
+                testElement.style.cssText = 'color: var(--primary-bg, red);';
+                document.body.appendChild(testElement);
+                
+                const computedColor = window.getComputedStyle(testElement).color;
+                document.body.removeChild(testElement);
+                
+                if (computedColor === 'rgb(255, 0, 0)') {
+                    status += `<div class="status-error">❌ CSS Custom Properties - Not working</div>`;
+                    this.issues.push('CSS Custom Properties not supported or not loading');
+                } else {
+                    status += `<div class="status-good">✅ CSS Custom Properties - Working</div>`;
+                }
+                
+                // Check if main CSS is loaded
+                const bodyBg = window.getComputedStyle(document.body).backgroundColor;
+                status += `<div class="status-good">✅ Body background: ${bodyBg}</div>`;
+                
+                document.getElementById('styles-status').innerHTML = status;
+            }
+            
+            generateFixes() {
+                if (this.issues.length === 0) {
+                    return '<div class="status-good">✅ No issues found! Portfolio should be working correctly.</div>';
+                }
+                
+                let fixes = '<h4>🔧 Recommended Fixes:</h4>';
+                
+                this.issues.forEach((issue, index) => {
+                    fixes += `<div class="code-block">
+                        <strong>Issue ${index + 1}:</strong> ${issue}<br>
+                        <strong>Fix:</strong> ${this.getSuggestedFix(issue)}
+                    </div>`;
+                });
+                
+                return fixes;
+            }
+            
+            getSuggestedFix(issue) {
+                if (issue.includes('CSS file') && issue.includes('failed to load')) {
+                    return 'Check if the CSS file exists and the path is correct. Verify server is running.';
+                }
+                if (issue.includes('JavaScript file') && issue.includes('failed to load')) {
+                    return 'Check if the JavaScript file exists and the path is correct. Verify server is running.';
+                }
+                if (issue.includes('Section') && issue.includes('hidden')) {
+                    return 'Check CSS for display:none or visibility:hidden rules affecting this section.';
+                }
+                if (issue.includes('not found')) {
+                    return 'Verify the HTML structure and ensure all required elements are present.';
+                }
+                if (issue.includes('CSS Custom Properties')) {
+                    return 'Ensure CSS files are loading properly and browser supports CSS custom properties.';
+                }
+                return 'Review the specific issue and check related files.';
+            }
+        }
+        
+        const debugger = new PortfolioDebugger();
+        
+        async function runFullDiagnostic() {
+            document.getElementById('diagnostic-results').innerHTML = '<p>Running diagnostic...</p>';
+            
+            await debugger.checkCSSFiles();
+            await debugger.checkJSFiles();
+            debugger.checkHTMLStructure();
+            debugger.checkComputedStyles();
+            
+            setTimeout(() => {
+                const results = debugger.generateFixes();
+                document.getElementById('diagnostic-results').innerHTML = results;
+            }, 4000); // Wait for HTML structure check to complete
+        }
+        
+        function clearCache() {
+            if ('caches' in window) {
+                caches.keys().then(names => {
+                    names.forEach(name => {
+                        caches.delete(name);
+                    });
+                });
+            }
+            alert('Cache cleared! Please refresh the portfolio page.');
+        }
+        
+        function reloadCSS() {
+            const links = document.querySelectorAll('link[rel="stylesheet"]');
+            links.forEach(link => {
+                const href = link.href;
+                link.href = href + '?v=' + Date.now();
+            });
+            alert('CSS files reloaded! Check if the issue is resolved.');
+        }
+        
+        function checkConsoleErrors() {
+            const portfolioWindow = window.open('index.html', '_blank');
+            alert('Check the browser console in the opened portfolio window for any JavaScript errors.');
+        }
+        
+        function testPortfolioSite() {
+            window.open('index.html', '_blank');
+        }
+        
+        // Auto-run basic checks on load
+        window.addEventListener('load', () => {
+            debugger.checkComputedStyles();
+        });
+    </script>
+</body>
+</html>

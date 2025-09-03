@@ -1,0 +1,465 @@
+/* ===================================
+   TOUCH DEVICE OPTIMIZATIONS
+   =================================== */
+
+/* Touch-specific styles */
+.touch-device {
+  /* Improve touch scrolling */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Touch feedback animations */
+.touch-active {
+  transform: scale(0.98);
+  opacity: 0.8;
+  transition: all 0.1s ease-out;
+}
+
+/* Larger touch targets */
+.touch-device .nav-link {
+  min-height: 44px;
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.touch-device .cta-button {
+  min-height: 48px;
+  padding: var(--space-3) var(--space-6);
+  touch-action: manipulation;
+}
+
+.touch-device .skill-item {
+  min-height: 60px;
+  padding: var(--space-4);
+  cursor: pointer;
+}
+
+.touch-device .project-card {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.touch-device .contact-card {
+  min-height: 80px;
+  padding: var(--space-4);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Form optimizations for touch */
+.touch-device .form-input,
+.touch-device .form-textarea {
+  min-height: 48px;
+  padding: var(--space-3) var(--space-4);
+  font-size: 16px; /* Prevent zoom on iOS */
+  touch-action: manipulation;
+}
+
+.touch-device .submit-button {
+  min-height: 48px;
+  touch-action: manipulation;
+}
+
+/* Remove hover effects on touch devices */
+.touch-device .project-card:hover {
+  transform: none;
+  box-shadow: var(--shadow-card);
+}
+
+.touch-device .skill-category:hover {
+  transform: none;
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.touch-device .hobby-item:hover,
+.touch-device .detail-item:hover,
+.touch-device .language-tag:hover {
+  transform: none;
+}
+
+.touch-device .nav-link:hover {
+  transform: none;
+}
+
+/* Mobile menu touch optimizations */
+.touch-device .nav-menu.mobile-open {
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
+
+.touch-device .nav-menu.mobile-open .nav-link {
+  padding: var(--space-4) var(--space-6);
+  margin: var(--space-2) 0;
+  border-radius: var(--radius-lg);
+  transition: background-color 0.2s ease;
+}
+
+.touch-device .nav-menu.mobile-open .nav-link:active {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ===================================
+   iOS SPECIFIC OPTIMIZATIONS
+   =================================== */
+
+.ios {
+  /* Fix for iOS Safari viewport issues */
+  height: -webkit-fill-available;
+}
+
+.ios .hero-section {
+  min-height: -webkit-fill-available;
+}
+
+.ios .form-input,
+.ios .form-textarea {
+  /* Prevent zoom on focus */
+  font-size: 16px;
+  border-radius: 0;
+  -webkit-appearance: none;
+}
+
+.ios .nav-menu.mobile-open {
+  /* Better backdrop blur on iOS */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* iOS safe area support */
+.ios .header {
+  padding-top: env(safe-area-inset-top);
+}
+
+.ios .nav-container {
+  padding-left: max(var(--space-6), env(safe-area-inset-left));
+  padding-right: max(var(--space-6), env(safe-area-inset-right));
+}
+
+.ios .container {
+  padding-left: max(var(--space-4), env(safe-area-inset-left));
+  padding-right: max(var(--space-4), env(safe-area-inset-right));
+}
+
+/* ===================================
+   ANDROID SPECIFIC OPTIMIZATIONS
+   =================================== */
+
+.android .nav-menu.mobile-open {
+  /* Better performance on Android */
+  transform: translateZ(0);
+  will-change: transform, opacity;
+}
+
+.android .form-input,
+.android .form-textarea {
+  /* Better input styling on Android */
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ===================================
+   HIGH DPI OPTIMIZATIONS
+   =================================== */
+
+.high-dpi .particle-canvas {
+  /* Optimize canvas rendering for high DPI */
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+.high-dpi img {
+  /* Better image rendering on high DPI displays */
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* ===================================
+   LANDSCAPE MOBILE OPTIMIZATIONS
+   =================================== */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .orientation-landscape.bp-mobile .hero-section {
+    min-height: 80vh;
+    padding: var(--space-4) 0;
+  }
+  
+  .orientation-landscape.bp-mobile .hero-title {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--space-2);
+  }
+  
+  .orientation-landscape.bp-mobile .hero-subtitle {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--space-2);
+  }
+  
+  .orientation-landscape.bp-mobile .hero-description {
+    font-size: var(--font-size-base);
+    margin-bottom: var(--space-4);
+  }
+  
+  .orientation-landscape.bp-mobile .hero-cta {
+    margin-bottom: var(--space-4);
+  }
+  
+  .orientation-landscape.bp-mobile .hero-scroll-indicator {
+    display: none;
+  }
+  
+  .orientation-landscape.bp-mobile .header {
+    height: 60px;
+  }
+  
+  .orientation-landscape.bp-mobile .nav-container {
+    padding: var(--space-2) var(--space-4);
+  }
+  
+  .orientation-landscape.bp-mobile .section {
+    padding: var(--space-8) 0;
+  }
+}
+
+/* ===================================
+   PERFORMANCE OPTIMIZATIONS
+   =================================== */
+
+/* Low-end device optimizations */
+.low-end-device .particle-canvas,
+.low-end-device .geometric-shapes {
+  display: none;
+}
+
+.low-end-device * {
+  will-change: auto !important;
+}
+
+.low-end-device .skill-category:hover,
+.low-end-device .project-card:hover,
+.low-end-device .contact-card:hover {
+  transform: none;
+}
+
+.low-end-device .image-border-animation {
+  animation: none;
+}
+
+/* Simplified animations for performance */
+.simplified-animations * {
+  animation-duration: 0.2s !important;
+  transition-duration: 0.2s !important;
+}
+
+.simplified-animations .particle-canvas {
+  opacity: 0.2;
+}
+
+.simplified-animations .geometric-shapes .shape {
+  animation: none;
+}
+
+/* Performance mode (triggered by low FPS) */
+.performance-mode * {
+  animation-duration: 0.1s !important;
+  transition-duration: 0.1s !important;
+}
+
+.performance-mode .particle-canvas,
+.performance-mode .geometric-shapes {
+  display: none !important;
+}
+
+.performance-mode .image-border-animation,
+.performance-mode .typewriter-text {
+  animation: none !important;
+}
+
+/* ===================================
+   SLOW CONNECTION OPTIMIZATIONS
+   =================================== */
+
+.slow-connection img {
+  /* Optimize images for slow connections */
+  loading: lazy;
+}
+
+.slow-connection .particle-canvas {
+  /* Reduce particle count */
+  opacity: 0.3;
+}
+
+.slow-connection .geometric-shapes .shape {
+  /* Simplify animations */
+  animation-duration: 8s;
+}
+
+/* ===================================
+   ACCESSIBILITY IMPROVEMENTS
+   =================================== */
+
+/* Better focus indicators for touch navigation */
+.touch-device .nav-link:focus,
+.touch-device .cta-button:focus,
+.touch-device .contact-card:focus {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/* Improved contrast for touch elements */
+@media (prefers-contrast: high) {
+  .touch-device .nav-link,
+  .touch-device .cta-button,
+  .touch-device .contact-card {
+    border: 2px solid var(--text-secondary);
+  }
+  
+  .touch-device .form-input,
+  .touch-device .form-textarea {
+    border: 2px solid var(--text-secondary);
+  }
+}
+
+/* Reduced motion for touch devices */
+@media (prefers-reduced-motion: reduce) {
+  .touch-device .skill-category:hover,
+  .touch-device .project-card:hover,
+  .touch-device .contact-card:hover {
+    transform: none;
+  }
+  
+  .touch-device .particle-canvas,
+  .touch-device .geometric-shapes {
+    display: none;
+  }
+  
+  .touch-device .touch-active {
+    transform: none;
+    opacity: 0.9;
+  }
+}
+
+/* ===================================
+   GESTURE SUPPORT
+   =================================== */
+
+/* Swipe indicators */
+.swipe-indicator {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 60px;
+  background: var(--accent-color);
+  border-radius: var(--radius-full);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: var(--z-tooltip);
+}
+
+.swipe-indicator.left {
+  left: 10px;
+}
+
+.swipe-indicator.right {
+  right: 10px;
+}
+
+.swipe-indicator.active {
+  opacity: 0.7;
+}
+
+/* Pull to refresh indicator */
+.pull-refresh-indicator {
+  position: fixed;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--accent-color);
+  border-top: 3px solid transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: var(--z-tooltip);
+}
+
+.pull-refresh-indicator.active {
+  top: 20px;
+  opacity: 1;
+}
+
+@keyframes spin {
+  0% { transform: translateX(-50%) rotate(0deg); }
+  100% { transform: translateX(-50%) rotate(360deg); }
+}
+
+/* ===================================
+   RESPONSIVE IMAGES
+   =================================== */
+
+/* Responsive image containers */
+.responsive-image {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.responsive-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+/* Touch-friendly image interactions */
+.touch-device .responsive-image img {
+  /* Prevent image dragging on touch devices */
+  -webkit-user-drag: none;
+  -khtml-user-drag: none;
+  -moz-user-drag: none;
+  -o-user-drag: none;
+  user-drag: none;
+  pointer-events: none;
+}
+
+/* Image loading states */
+.responsive-image.loading {
+  background: linear-gradient(90deg, 
+    rgba(255, 255, 255, 0.1) 0%, 
+    rgba(255, 255, 255, 0.2) 50%, 
+    rgba(255, 255, 255, 0.1) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ===================================
+   CUSTOM SCROLLBARS FOR TOUCH
+   =================================== */
+
+.touch-device ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.touch-device ::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-full);
+}
+
+.touch-device ::-webkit-scrollbar-thumb {
+  background: var(--accent-color);
+  border-radius: var(--radius-full);
+}
+
+.touch-device ::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-secondary);
+}

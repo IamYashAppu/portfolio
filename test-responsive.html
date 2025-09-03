@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Design Test - Portfolio</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/touch-optimizations.css">
+    
+    <style>
+        /* Test-specific styles */
+        .test-section {
+            padding: var(--space-8) 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-4);
+            margin: var(--space-4) 0;
+        }
+        
+        .test-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: var(--space-4);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all var(--transition-normal);
+        }
+        
+        .test-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-soft);
+        }
+        
+        .breakpoint-indicator {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: var(--accent-color);
+            color: var(--primary-bg);
+            padding: var(--space-2) var(--space-3);
+            border-radius: var(--radius-md);
+            font-weight: var(--font-weight-bold);
+            z-index: var(--z-tooltip);
+        }
+        
+        .device-info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: var(--space-4);
+            border-radius: var(--radius-lg);
+            margin: var(--space-4) 0;
+        }
+        
+        .touch-test-area {
+            background: rgba(0, 212, 255, 0.1);
+            border: 2px dashed var(--accent-color);
+            padding: var(--space-8);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            margin: var(--space-4) 0;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: var(--space-4);
+        }
+        
+        .performance-indicator {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: var(--space-2) var(--space-3);
+            border-radius: var(--radius-md);
+            font-size: var(--font-size-sm);
+            z-index: var(--z-tooltip);
+        }
+    </style>
+</head>
+<body>
+    <!-- Breakpoint Indicator -->
+    <div class="breakpoint-indicator" id="breakpoint-indicator">
+        Loading...
+    </div>
+    
+    <!-- Performance Indicator -->
+    <div class="performance-indicator" id="performance-indicator">
+        FPS: <span id="fps-counter">--</span>
+    </div>
+    
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <a href="#" class="nav-logo">Responsive Test</a>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#breakpoints" class="nav-link">Breakpoints</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#touch" class="nav-link">Touch</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#performance" class="nav-link">Performance</a>
+                    </li>
+                </ul>
+                
+                <button class="nav-toggle" aria-label="Toggle navigation">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Main Content -->
+    <main style="padding-top: 80px;">
+        
+        <!-- Device Information Section -->
+        <section class="test-section">
+            <div class="container">
+                <h2 class="section-title">Device Information</h2>
+                <div class="device-info" id="device-info">
+                    <p><strong>Screen Size:</strong> <span id="screen-size">--</span></p>
+                    <p><strong>Viewport Size:</strong> <span id="viewport-size">--</span></p>
+                    <p><strong>Device Pixel Ratio:</strong> <span id="pixel-ratio">--</span></p>
+                    <p><strong>Touch Support:</strong> <span id="touch-support">--</span></p>
+                    <p><strong>Orientation:</strong> <span id="orientation">--</span></p>
+                    <p><strong>Connection:</strong> <span id="connection">--</span></p>
+                    <p><strong>Hardware:</strong> <span id="hardware">--</span></p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Breakpoint Testing Section -->
+        <section id="breakpoints" class="test-section">
+            <div class="container">
+                <h2 class="section-title">Responsive Breakpoints</h2>
+                <p class="section-subtitle">Resize your browser to test different breakpoints</p>
+                
+                <div class="test-grid">
+                    <div class="test-card mobile-only">
+                        <h3>Mobile Only</h3>
+                        <p>Visible only on mobile devices</p>
+                    </div>
+                    <div class="test-card tablet-up">
+                        <h3>Tablet & Up</h3>
+                        <p>Visible on tablets and larger screens</p>
+                    </div>
+                    <div class="test-card desktop-up">
+                        <h3>Desktop & Up</h3>
+                        <p>Visible only on desktop screens</p>
+                    </div>
+                </div>
+                
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <span class="icon">📱</span>
+                            </div>
+                            <h3 class="category-title">Mobile</h3>
+                        </div>
+                        <p>Grid adapts from 1 column on mobile to multiple columns on larger screens</p>
+                    </div>
+                    <div class="skill-category">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <span class="icon">💻</span>
+                            </div>
+                            <h3 class="category-title">Desktop</h3>
+                        </div>
+                        <p>Hover effects and animations are optimized for each device type</p>
+                    </div>
+                    <div class="skill-category">
+                        <div class="category-header">
+                            <div class="category-icon">
+                                <span class="icon">🎯</span>
+                            </div>
+                            <h3 class="category-title">Touch</h3>
+                        </div>
+                        <p>Touch targets are automatically sized for optimal usability</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Touch Testing Section -->
+        <section id="touch" class="test-section">
+            <div class="container">
+                <h2 class="section-title">Touch Interactions</h2>
+                <p class="section-subtitle">Test touch gestures and interactions</p>
+                
+                <div class="touch-test-area" id="touch-test-area">
+                    <h3>Touch Test Area</h3>
+                    <p>Tap, swipe, or interact with this area</p>
+                    <div id="touch-feedback"></div>
+                </div>
+                
+                <div class="test-grid">
+                    <button class="cta-button primary">
+                        <span class="button-text">Touch Button</span>
+                        <span class="button-icon">👆</span>
+                    </button>
+                    <div class="contact-card">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-details">
+                            <h3>Touch Card</h3>
+                            <p>Optimized for touch interactions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Performance Testing Section -->
+        <section id="performance" class="test-section">
+            <div class="container">
+                <h2 class="section-title">Performance Optimization</h2>
+                <p class="section-subtitle">Real-time performance monitoring and optimization</p>
+                
+                <div class="device-info">
+                    <p><strong>Performance Level:</strong> <span id="performance-level">--</span></p>
+                    <p><strong>Animation Quality:</strong> <span id="animation-quality">--</span></p>
+                    <p><strong>Particle Count:</strong> <span id="particle-count">--</span></p>
+                    <p><strong>Memory Usage:</strong> <span id="memory-usage">--</span></p>
+                </div>
+                
+                <!-- Particle Canvas for Testing -->
+                <canvas id="particle-canvas" class="particle-canvas" style="height: 300px; border-radius: var(--radius-lg);"></canvas>
+            </div>
+        </section>
+        
+    </main>
+    
+    <!-- JavaScript Files -->
+    <script src="js/utils.js"></script>
+    <script src="js/responsive.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/main.js"></script>
+    
+    <!-- Test-specific JavaScript -->
+    <script>
+        class ResponsiveTest {
+            constructor() {
+                this.init();
+                this.bindEvents();
+                this.updateInfo();
+            }
+            
+            init() {
+                this.setupTouchTesting();
+                this.setupPerformanceMonitoring();
+            }
+            
+            bindEvents() {
+                window.addEventListener('resize', () => this.updateInfo());
+                window.addEventListener('orientationchange', () => {
+                    setTimeout(() => this.updateInfo(), 100);
+                });
+                
+                window.addEventListener('breakpointChange', (event) => {
+                    this.updateBreakpointIndicator(event.detail.newBreakpoint);
+                });
+            }
+            
+            updateInfo() {
+                // Screen and viewport info
+                document.getElementById('screen-size').textContent = 
+                    `${screen.width} × ${screen.height}`;
+                document.getElementById('viewport-size').textContent = 
+                    `${window.innerWidth} × ${window.innerHeight}`;
+                document.getElementById('pixel-ratio').textContent = 
+                    window.devicePixelRatio || 1;
+                
+                // Touch support
+                const hasTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+                document.getElementById('touch-support').textContent = hasTouch ? 'Yes' : 'No';
+                
+                // Orientation
+                const orientation = window.innerHeight > window.innerWidth ? 'Portrait' : 'Landscape';
+                document.getElementById('orientation').textContent = orientation;
+                
+                // Connection info
+                if ('connection' in navigator) {
+                    const conn = navigator.connection;
+                    document.getElementById('connection').textContent = 
+                        `${conn.effectiveType || 'Unknown'} (${conn.downlink || '?'} Mbps)`;
+                } else {
+                    document.getElementById('connection').textContent = 'Unknown';
+                }
+                
+                // Hardware info
+                const cores = navigator.hardwareConcurrency || 'Unknown';
+                const memory = navigator.deviceMemory || 'Unknown';
+                document.getElementById('hardware').textContent = 
+                    `${cores} cores, ${memory}GB RAM`;
+                
+                // Update breakpoint indicator
+                if (window.responsiveManager) {
+                    this.updateBreakpointIndicator(window.responsiveManager.currentBreakpoint);
+                }
+            }
+            
+            updateBreakpointIndicator(breakpoint) {
+                const indicator = document.getElementById('breakpoint-indicator');
+                indicator.textContent = breakpoint.toUpperCase();
+                indicator.className = `breakpoint-indicator bp-${breakpoint}`;
+            }
+            
+            setupTouchTesting() {
+                const touchArea = document.getElementById('touch-test-area');
+                const feedback = document.getElementById('touch-feedback');
+                
+                let touchCount = 0;
+                
+                // Touch events
+                touchArea.addEventListener('touchstart', (e) => {
+                    touchCount++;
+                    feedback.innerHTML = `<p>Touch Start - ${e.touches.length} finger(s)</p>`;
+                    touchArea.style.background = 'rgba(0, 212, 255, 0.2)';
+                });
+                
+                touchArea.addEventListener('touchmove', (e) => {
+                    e.preventDefault();
+                    feedback.innerHTML = `<p>Touch Move - ${e.touches.length} finger(s)</p>`;
+                });
+                
+                touchArea.addEventListener('touchend', (e) => {
+                    feedback.innerHTML = `<p>Touch End - Total touches: ${touchCount}</p>`;
+                    touchArea.style.background = 'rgba(0, 212, 255, 0.1)';
+                });
+                
+                // Mouse events for desktop
+                touchArea.addEventListener('mousedown', () => {
+                    feedback.innerHTML = '<p>Mouse Down</p>';
+                    touchArea.style.background = 'rgba(255, 107, 107, 0.2)';
+                });
+                
+                touchArea.addEventListener('mouseup', () => {
+                    feedback.innerHTML = '<p>Mouse Up</p>';
+                    touchArea.style.background = 'rgba(0, 212, 255, 0.1)';
+                });
+            }
+            
+            setupPerformanceMonitoring() {
+                let frameCount = 0;
+                let lastTime = performance.now();
+                
+                const updatePerformanceInfo = () => {
+                    frameCount++;
+                    const currentTime = performance.now();
+                    
+                    if (currentTime - lastTime >= 1000) {
+                        const fps = Math.round((frameCount * 1000) / (currentTime - lastTime));
+                        document.getElementById('fps-counter').textContent = fps;
+                        
+                        // Update performance indicators
+                        if (window.responsiveAnimationManager) {
+                            document.getElementById('performance-level').textContent = 
+                                window.responsiveAnimationManager.performanceLevel;
+                        }
+                        
+                        // Memory usage
+                        if (performance.memory) {
+                            const memoryMB = Math.round(performance.memory.usedJSHeapSize / 1048576);
+                            document.getElementById('memory-usage').textContent = `${memoryMB} MB`;
+                        }
+                        
+                        frameCount = 0;
+                        lastTime = currentTime;
+                    }
+                    
+                    requestAnimationFrame(updatePerformanceInfo);
+                };
+                
+                requestAnimationFrame(updatePerformanceInfo);
+            }
+        }
+        
+        // Initialize test when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            new ResponsiveTest();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1949 @@
+/* ===================================
+   ANIMATION SYSTEM - BASE SETUP
+   =================================== */
+
+/* ===================================
+   ANIMATION CUSTOM PROPERTIES
+   =================================== */
+
+:root {
+  /* Animation Durations */
+  --duration-fast: 0.15s;
+  --duration-normal: 0.3s;
+  --duration-slow: 0.5s;
+  --duration-slower: 0.8s;
+  --duration-slowest: 1.2s;
+  
+  /* Animation Easing Functions */
+  --ease-linear: linear;
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --ease-elastic: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  
+  /* Transform Origins */
+  --origin-center: center;
+  --origin-top: top;
+  --origin-bottom: bottom;
+  --origin-left: left;
+  --origin-right: right;
+}
+
+/* ===================================
+   REDUCED MOTION PREFERENCES
+   =================================== */
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  /* Add class for JavaScript to detect reduced motion */
+  html {
+    --motion-reduced: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    --motion-reduced: 0;
+  }
+}
+
+/* ===================================
+   BASE ANIMATION CLASSES
+   =================================== */
+
+/* Smooth transitions for interactive elements */
+.animate {
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+.animate-fast {
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.animate-slow {
+  transition: all var(--duration-slow) var(--ease-out);
+}
+
+/* Transform utilities */
+.transform {
+  transform: translateZ(0); /* Force GPU acceleration */
+}
+
+/* Hover effects base classes */
+.hover-lift:hover {
+  transform: translateY(-4px);
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+.hover-glow:hover {
+  box-shadow: var(--shadow-strong);
+}
+
+/* ===================================
+   LOADING STATES
+   =================================== */
+
+/* Loading spinner */
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--text-muted);
+  border-top: 3px solid var(--accent-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Skeleton loading */
+.skeleton {
+  background: linear-gradient(90deg, 
+    var(--secondary-bg) 25%, 
+    rgba(255, 255, 255, 0.1) 50%, 
+    var(--secondary-bg) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ===================================
+   FADE ANIMATIONS
+   =================================== */
+
+/* Fade utilities */
+.fade-in {
+  opacity: 0;
+  animation: fadeIn var(--duration-slow) var(--ease-out) forwards;
+}
+
+.fade-out {
+  opacity: 1;
+  animation: fadeOut var(--duration-slow) var(--ease-out) forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* ===================================
+   SLIDE ANIMATIONS
+   =================================== */
+
+/* Slide utilities */
+.slide-up {
+  transform: translateY(20px);
+  opacity: 0;
+  animation: slideUp var(--duration-slow) var(--ease-out) forwards;
+}
+
+.slide-down {
+  transform: translateY(-20px);
+  opacity: 0;
+  animation: slideDown var(--duration-slow) var(--ease-out) forwards;
+}
+
+.slide-left {
+  transform: translateX(20px);
+  opacity: 0;
+  animation: slideLeft var(--duration-slow) var(--ease-out) forwards;
+}
+
+.slide-right {
+  transform: translateX(-20px);
+  opacity: 0;
+  animation: slideRight var(--duration-slow) var(--ease-out) forwards;
+}
+
+@keyframes slideUp {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideLeft {
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideRight {
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* ===================================
+   SCALE ANIMATIONS
+   =================================== */
+
+.scale-in {
+  transform: scale(0.8);
+  opacity: 0;
+  animation: scaleIn var(--duration-slow) var(--ease-bounce) forwards;
+}
+
+@keyframes scaleIn {
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ===================================
+   PULSE ANIMATION
+   =================================== */
+
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* ===================================
+   ANIMATION DELAYS
+   =================================== */
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+
+/* ===================================
+   PERFORMANCE OPTIMIZATIONS
+   =================================== */
+
+/* GPU acceleration for animated elements */
+.gpu-accelerated,
+[data-aos],
+.animate,
+.will-animate,
+.hero-content,
+.geometric-shapes .shape,
+.project-card,
+.skill-progress,
+.certification-card,
+.achievement-item {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Will-change for elements that will be animated */
+.will-animate {
+  will-change: transform, opacity;
+}
+
+/* Specific will-change optimizations */
+.animate-transform {
+  will-change: transform;
+}
+
+.animate-opacity {
+  will-change: opacity;
+}
+
+.animate-scale {
+  will-change: transform;
+}
+
+.animate-position {
+  will-change: transform;
+}
+
+/* Remove will-change after animation completes */
+.animation-complete {
+  will-change: auto;
+}
+
+/* Optimize scroll performance */
+.parallax-element {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Optimize hover animations */
+.hover-optimized {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, opacity;
+}
+
+.hover-optimized:not(:hover) {
+  will-change: auto;
+}
+
+/* Container queries for responsive animations */
+@container (min-width: 768px) {
+  .responsive-animate {
+    animation-duration: 0.6s;
+  }
+}
+
+@container (max-width: 767px) {
+  .responsive-animate {
+    animation-duration: 0.3s;
+  }
+}
+
+/* Intersection observer optimizations */
+.in-viewport {
+  animation-play-state: running;
+}
+
+.out-of-viewport {
+  animation-play-state: paused;
+}
+
+/* Layer promotion for complex animations */
+.complex-animation {
+  transform: translateZ(0);
+  isolation: isolate;
+  contain: layout style paint;
+}
+
+/* Optimize text animations */
+.text-animate {
+  contain: layout;
+  will-change: transform, opacity;
+}
+
+/* Optimize image animations */
+.image-animate {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* Optimize background animations */
+.bg-animate {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Performance hints for browsers */
+.performance-hint {
+  content-visibility: auto;
+  contain-intrinsic-size: 300px;
+}
+
+/* Reduce motion fallbacks with better performance */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+    will-change: auto !important;
+  }
+  
+  .gpu-accelerated,
+  .will-animate,
+  .parallax-element {
+    transform: none !important;
+    will-change: auto !important;
+  }
+}
+/* =======
+============================
+   NAVIGATION ANIMATIONS
+   =================================== */
+
+/* Header scroll animation */
+.header {
+  will-change: background-color, backdrop-filter, border-color, box-shadow;
+}
+
+/* Navigation link hover animations */
+.nav-link {
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+  transition: left var(--duration-slow) var(--ease-out);
+}
+
+.nav-link:hover::before {
+  left: 100%;
+}
+
+/* Mobile menu slide animations */
+.nav-menu.mobile-open {
+  animation: mobileMenuSlideIn var(--duration-normal) var(--ease-out);
+}
+
+.nav-menu.mobile-open.show .nav-item {
+  animation: mobileMenuItemSlide var(--duration-slow) var(--ease-out) forwards;
+}
+
+@keyframes mobileMenuSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mobileMenuItemSlide {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Hamburger menu animation */
+.nav-toggle {
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.nav-toggle:hover {
+  transform: scale(1.1);
+}
+
+.nav-toggle:active {
+  transform: scale(0.95);
+}
+
+/* Hamburger lines animation */
+.hamburger-line {
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+/* Active navigation link pulse */
+.nav-link.active {
+  animation: activeLinkPulse 2s infinite;
+}
+
+@keyframes activeLinkPulse {
+  0%, 100% {
+    color: var(--text-primary);
+  }
+  50% {
+    color: var(--accent-color);
+  }
+}
+
+/* Logo hover animation */
+.nav-logo {
+  transition: all var(--duration-normal) var(--ease-bounce);
+}
+
+.nav-logo:hover {
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* Smooth scroll indicator */
+.scroll-indicator {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: scrollIndicatorFade var(--duration-slow) var(--ease-out) 1s forwards;
+}
+
+@keyframes scrollIndicatorFade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Navigation backdrop blur animation */
+.header.scrolled {
+  animation: headerBackdropBlur var(--duration-normal) var(--ease-out);
+}
+
+@keyframes headerBackdropBlur {
+  from {
+    backdrop-filter: blur(0px);
+    background: rgba(10, 10, 10, 0);
+  }
+  to {
+    backdrop-filter: blur(20px);
+    background: rgba(10, 10, 10, 0.95);
+  }
+}
+
+/* Mobile menu overlay animation */
+.nav-menu.mobile-open::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  animation: overlayFadeIn var(--duration-normal) var(--ease-out);
+  z-index: -1;
+}
+
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Focus animations for accessibility */
+.nav-link:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 4px;
+  animation: focusGlow var(--duration-normal) var(--ease-out);
+}
+
+@keyframes focusGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(0, 212, 255, 0.1);
+  }
+}
+
+/* Skip navigation animation */
+.skip-nav {
+  transform: translateY(-100%);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.skip-nav:focus {
+  transform: translateY(0);
+}
+/* ==
+=================================
+   HERO SECTION ANIMATIONS
+   =================================== */
+
+/* Text reveal animations */
+.hero-title .title-line {
+  display: block;
+  overflow: hidden;
+}
+
+.hero-subtitle {
+  overflow: hidden;
+}
+
+.hero-description {
+  overflow: hidden;
+}
+
+/* Particle canvas fade-in */
+.particle-canvas {
+  opacity: 0;
+  animation: particleCanvasFadeIn 2s ease-out 1s forwards;
+}
+
+@keyframes particleCanvasFadeIn {
+  to {
+    opacity: 0.6;
+  }
+}
+
+/* Geometric shapes floating animation */
+.geometric-shapes .shape {
+  will-change: transform;
+}
+
+/* Enhanced CTA button animations */
+.cta-button {
+  position: relative;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.cta-button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+}
+
+.cta-button:active::after {
+  width: 300px;
+  height: 300px;
+}
+
+/* Button icon animations */
+.button-icon {
+  display: inline-block;
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+/* Scroll indicator enhanced animations */
+.hero-scroll-indicator {
+  will-change: transform, opacity;
+}
+
+.scroll-text {
+  animation: scrollTextPulse 3s ease-in-out infinite;
+}
+
+@keyframes scrollTextPulse {
+  0%, 100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Enhanced scroll arrow animation */
+.scroll-arrow {
+  position: relative;
+}
+
+.scroll-arrow::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  border: 1px solid var(--accent-color);
+  border-radius: 50%;
+  opacity: 0;
+  animation: scrollArrowRing 2s infinite;
+}
+
+@keyframes scrollArrowRing {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Typewriter effect for hero description */
+.typewriter {
+  overflow: hidden;
+  border-right: 2px solid var(--accent-color);
+  white-space: nowrap;
+  animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink-caret {
+  from, to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: var(--accent-color);
+  }
+}
+
+/* Gradient text animation */
+.gradient-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Parallax effect for geometric shapes */
+@media (min-width: 768px) {
+  .geometric-shapes .shape {
+    animation-duration: 8s;
+  }
+  
+  .shape-1 {
+    animation-delay: 0s;
+  }
+  
+  .shape-2 {
+    animation-delay: 2s;
+  }
+  
+  .shape-3 {
+    animation-delay: 4s;
+  }
+  
+  .shape-4 {
+    animation-delay: 1s;
+  }
+}
+
+/* Reduced motion fallbacks */
+@media (prefers-reduced-motion: reduce) {
+  .particle-canvas,
+  .geometric-shapes .shape,
+  .scroll-arrow,
+  .cta-button,
+  .hero-scroll-indicator {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  .title-line,
+  .subtitle-text,
+  .subtitle-divider,
+  .description-text {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  
+  .cta-button {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  
+  .hero-scroll-indicator {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+/* ======
+=============================
+   ABOUT SECTION SPECIFIC ANIMATIONS
+   =================================== */
+
+/* Profile image border rotation */
+.image-border-animation {
+  will-change: transform;
+}
+
+/* Typewriter cursor blink */
+.typewriter-text::after {
+  content: '|';
+  color: var(--accent-color);
+  animation: blink-caret 0.75s step-end infinite;
+}
+
+.typewriter-text.typing-complete::after {
+  display: none;
+}
+
+/* Enhanced card hover effects */
+.education-card {
+  will-change: transform;
+}
+
+.education-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.05), rgba(255, 107, 107, 0.05));
+  opacity: 0;
+  transition: opacity var(--duration-normal) var(--ease-out);
+  pointer-events: none;
+}
+
+.education-card:hover::after {
+  opacity: 1;
+}
+
+/* Detail items slide animation */
+.detail-item {
+  will-change: transform;
+}
+
+/* Hobby items bounce animation */
+.hobby-item {
+  will-change: transform;
+}
+
+.hobby-icon {
+  will-change: transform;
+  display: inline-block;
+}
+
+/* Language tags scale animation */
+.language-tag {
+  will-change: transform;
+}
+
+/* Profile image floating animation */
+.about-image {
+  will-change: transform;
+}
+
+/* Staggered fade-in animation for about content */
+.about-text > * {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp var(--duration-slower) var(--ease-out) forwards;
+}
+
+.about-text > *:nth-child(1) { animation-delay: 0.1s; }
+.about-text > *:nth-child(2) { animation-delay: 0.2s; }
+.about-text > *:nth-child(3) { animation-delay: 0.3s; }
+.about-text > *:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Pulse animation for section title underline */
+.about-section-title::after {
+  animation: pulse-underline 2s ease-in-out infinite;
+}
+
+@keyframes pulse-underline {
+  0%, 100% {
+    width: 40px;
+    opacity: 1;
+  }
+  50% {
+    width: 60px;
+    opacity: 0.7;
+  }
+}
+
+/* Shimmer effect for cards */
+.career-objective,
+.education-card,
+.personal-details,
+.hobbies-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.career-objective::before,
+.education-card::before,
+.personal-details::before,
+.hobbies-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+  transition: left 0.8s ease;
+  pointer-events: none;
+}
+
+.career-objective:hover::before,
+.personal-details:hover::before,
+.hobbies-section:hover::before {
+  left: 100%;
+}
+
+/* Reduced motion overrides */
+@media (prefers-reduced-motion: reduce) {
+  .about-text > * {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  
+  .about-section-title::after {
+    animation: none;
+  }
+  
+  .career-objective::before,
+  .education-card::before,
+  .personal-details::before,
+  .hobbies-section::before {
+    display: none;
+  }
+  
+  .typewriter-text::after {
+    display: none;
+  }
+}/*
+ ===================================
+   PROJECTS SECTION ANIMATIONS
+   =================================== */
+
+/* Project card entrance animation */
+@keyframes projectCardSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(50px) scale(0.9) rotateY(-15deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateY(0deg);
+  }
+}
+
+/* Tech tag shimmer effect */
+@keyframes techTagShimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: 200px 0;
+  }
+}
+
+/* Project link pulse effect */
+@keyframes projectLinkPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(0, 212, 255, 0);
+  }
+}
+
+/* Modal entrance animation */
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Project image zoom effect */
+@keyframes projectImageZoom {
+  from {
+    transform: scale(1.2);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Tech tag bounce effect */
+@keyframes techTagBounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-5px);
+  }
+  60% {
+    transform: translateY(-3px);
+  }
+}
+
+/* Project feature slide effect */
+@keyframes featureSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Project card tilt effect */
+.project-card.animate-in {
+  animation: projectCardSlideIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Tech tag animations */
+.tech-tag {
+  position: relative;
+  overflow: hidden;
+}
+
+.tech-tag::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.project-card:hover .tech-tag::after {
+  left: 100%;
+}
+
+/* Project link animations */
+.project-link {
+  position: relative;
+  overflow: hidden;
+}
+
+.project-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.project-link:hover::before {
+  left: 100%;
+}
+
+.project-link:focus {
+  animation: projectLinkPulse 2s infinite;
+}
+
+/* Modal animations */
+.project-modal.active .modal-content {
+  animation: modalSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Project image animations */
+.project-image img {
+  animation: projectImageZoom 0.6s ease-out forwards;
+}
+
+/* Feature list animations */
+.project-features li {
+  animation: featureSlideIn 0.5s ease-out forwards;
+  animation-delay: calc(var(--index, 0) * 0.1s);
+}
+
+/* Hover effects for project cards */
+.project-card:hover {
+  animation: none;
+}
+
+.project-card:hover .tech-tag {
+  animation: techTagBounce 0.6s ease-in-out;
+  animation-delay: calc(var(--index, 0) * 0.1s);
+}
+
+/* Loading state animations */
+.project-card.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.project-card.loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  animation: techTagShimmer 1.5s infinite;
+}
+
+/* Stagger animation delays */
+.project-card:nth-child(1) { animation-delay: 0s; }
+.project-card:nth-child(2) { animation-delay: 0.2s; }
+.project-card:nth-child(3) { animation-delay: 0.4s; }
+.project-card:nth-child(4) { animation-delay: 0.6s; }
+
+/* Tech tag stagger delays */
+.tech-tag:nth-child(1) { --index: 0; }
+.tech-tag:nth-child(2) { --index: 1; }
+.tech-tag:nth-child(3) { --index: 2; }
+.tech-tag:nth-child(4) { --index: 3; }
+.tech-tag:nth-child(5) { --index: 4; }
+
+/* Feature list stagger delays */
+.project-features li:nth-child(1) { --index: 0; }
+.project-features li:nth-child(2) { --index: 1; }
+.project-features li:nth-child(3) { --index: 2; }
+.project-features li:nth-child(4) { --index: 3; }
+.project-features li:nth-child(5) { --index: 4; }
+
+/* Project card 3D tilt effects */
+.project-card {
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease-out;
+}
+
+.project-card:hover {
+  transform: perspective(1000px) rotateX(5deg) rotateY(5deg) translateY(-10px);
+}
+
+/* Modal backdrop blur effect */
+.project-modal {
+  backdrop-filter: blur(0px);
+  transition: backdrop-filter 0.3s ease;
+}
+
+.project-modal.active {
+  backdrop-filter: blur(15px);
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .project-card.animate-in,
+  .project-image img,
+  .project-features li,
+  .tech-tag,
+  .project-link {
+    animation: none;
+  }
+  
+  .project-card:hover .tech-tag {
+    animation: none;
+  }
+  
+  .project-modal.active .modal-content {
+    animation: none;
+  }
+  
+  .tech-tag::after,
+  .project-link::before {
+    transition: none;
+  }
+  
+  .project-card:hover .tech-tag::after,
+  .project-link:hover::before {
+    left: -100%;
+  }
+  
+  .project-card:hover {
+    transform: none;
+  }
+  
+  .project-modal {
+    backdrop-filter: none;
+  }
+  
+  .project-modal.active {
+    backdrop-filter: none;
+  }
+}
+
+/* High contrast mode adjustments */
+@media (prefers-contrast: high) {
+  .tech-tag {
+    border-width: 2px;
+  }
+  
+  .project-link {
+    border: 2px solid currentColor;
+  }
+  
+  .project-card {
+    border-width: 2px;
+  }
+  
+  .modal-content {
+    border-width: 2px;
+  }
+}/* =====
+==============================
+   CERTIFICATIONS & ACHIEVEMENTS ANIMATIONS
+   =================================== */
+
+/* Certification card flip animation enhancement */
+.certification-card {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.certification-card:nth-child(1) { animation-delay: 0.1s; }
+.certification-card:nth-child(2) { animation-delay: 0.2s; }
+.certification-card:nth-child(3) { animation-delay: 0.3s; }
+
+/* Enhanced hover effects for certification cards */
+.certification-card:hover {
+  animation: cardHoverGlow 0.3s ease forwards;
+}
+
+@keyframes cardHoverGlow {
+  0% {
+    box-shadow: 0 4px 20px rgba(0, 212, 255, 0.1);
+  }
+  100% {
+    box-shadow: 0 8px 40px rgba(0, 212, 255, 0.3);
+  }
+}
+
+/* Achievement timeline animations */
+.achievement-item {
+  animation: slideInFromLeft 0.8s ease forwards;
+}
+
+.achievement-item:nth-child(1) { animation-delay: 0.2s; }
+.achievement-item:nth-child(2) { animation-delay: 0.4s; }
+.achievement-item:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes slideInFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Achievement badge pulse animation */
+.achievement-badge {
+  animation: badgePulse 2s infinite;
+}
+
+@keyframes badgePulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.7);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 10px rgba(0, 212, 255, 0);
+  }
+}
+
+/* Smooth accordion animation for achievement details */
+.achievement-details {
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              padding 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.3s ease;
+  opacity: 0;
+}
+
+.achievement-details.expanded {
+  opacity: 1;
+}
+
+/* Enhanced expand button animation */
+.achievement-expand-btn {
+  transition: all 0.3s ease;
+}
+
+.achievement-expand-btn:hover {
+  transform: translateX(5px);
+  color: var(--text-primary);
+}
+
+.achievement-expand-icon {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.achievement-expand-btn.expanded .achievement-expand-icon {
+  transform: rotate(180deg);
+}
+
+/* Timeline line animation */
+.achievements-timeline::before {
+  animation: timelineGrow 1.5s ease forwards;
+  transform-origin: top;
+  transform: scaleY(0);
+}
+
+@keyframes timelineGrow {
+  0% {
+    transform: scaleY(0);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+/* Certification skill tags animation */
+.certification-skill {
+  animation: tagFadeIn 0.5s ease forwards;
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.certification-skill:nth-child(1) { animation-delay: 0.1s; }
+.certification-skill:nth-child(2) { animation-delay: 0.2s; }
+.certification-skill:nth-child(3) { animation-delay: 0.3s; }
+.certification-skill:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes tagFadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Achievement tags animation */
+.achievement-tag {
+  animation: tagSlideIn 0.4s ease forwards;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.achievement-tag:nth-child(1) { animation-delay: 0.1s; }
+.achievement-tag:nth-child(2) { animation-delay: 0.15s; }
+.achievement-tag:nth-child(3) { animation-delay: 0.2s; }
+.achievement-tag:nth-child(4) { animation-delay: 0.25s; }
+
+@keyframes tagSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hover effect for achievement content */
+.achievement-content {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.achievement-content:hover {
+  transform: translateX(10px) scale(1.02);
+}
+
+/* Loading animation for sections */
+.certifications-section,
+.achievements-section {
+  animation: sectionFadeIn 1s ease forwards;
+}
+
+@keyframes sectionFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive animation adjustments */
+@media (max-width: 768px) {
+  .certification-card:hover {
+    transform: translateY(-4px) scale(1.02);
+  }
+  
+  .achievement-content:hover {
+    transform: translateX(5px) scale(1.01);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .certification-card,
+  .achievement-item,
+  .achievement-badge,
+  .certification-skill,
+  .achievement-tag {
+    animation: none;
+  }
+  
+  .certification-card-inner {
+    transition: none;
+  }
+  
+  .achievement-details {
+    transition: max-height 0.2s ease, padding 0.2s ease;
+  }
+}/* =
+==================================
+   CONTACT FORM VALIDATION STYLES
+   =================================== */
+
+.input-wrapper.valid .form-input {
+  border-color: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+}
+
+.input-wrapper.invalid .form-input {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.input-wrapper.valid .form-label {
+  color: #22c55e;
+}
+
+.input-wrapper.invalid .form-label {
+  color: #ef4444;
+}
+
+.input-wrapper.valid .input-border {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+}
+
+.input-wrapper.invalid .input-border {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+/* ===================================
+   CLICK RIPPLE EFFECT
+   =================================== */
+
+.click-ripple {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ===================================
+   TOAST NOTIFICATIONS
+   =================================== */
+
+.toast {
+  font-family: var(--font-family);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.toast-info {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.9) 0%, rgba(0, 153, 204, 0.9) 100%);
+}
+
+.toast-success {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.9) 0%, rgba(22, 163, 74, 0.9) 100%);
+}
+
+.toast-error {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.9) 0%, rgba(220, 38, 38, 0.9) 100%);
+}
+
+/* ===================================
+   ENHANCED CONTACT ANIMATIONS
+   =================================== */
+
+.contact-card {
+  transform-origin: center;
+}
+
+.contact-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at center, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+.contact-card:hover::after {
+  opacity: 1;
+}
+
+.social-icon {
+  transform-origin: center;
+}
+
+.social-icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: radial-gradient(circle, rgba(0, 212, 255, 0.2) 0%, transparent 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.social-icon:hover::after {
+  width: 100px;
+  height: 100px;
+}
+
+/* ===================================
+   FORM FOCUS ANIMATIONS
+   =================================== */
+
+.form-input:focus {
+  animation: input-focus 0.3s ease;
+}
+
+@keyframes input-focus {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.submit-button:hover {
+  animation: button-pulse 0.6s ease infinite alternate;
+}
+
+@keyframes button-pulse {
+  0% {
+    box-shadow: 0 10px 25px rgba(0, 212, 255, 0.3);
+  }
+  100% {
+    box-shadow: 0 15px 35px rgba(0, 212, 255, 0.4);
+  }
+}
+
+/* ===================================
+   MOBILE TOUCH ENHANCEMENTS
+   =================================== */
+
+@media (max-width: 768px) {
+  .contact-card,
+  .social-icon {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  
+  .contact-card:active {
+    transform: scale(0.98);
+  }
+  
+  .social-icon:active .icon-wrapper {
+    transform: scale(0.95);
+  }
+  
+  .submit-button:active {
+    transform: scale(0.98);
+  }
+}
+
+/* ===================================
+   ACCESSIBILITY ENHANCEMENTS
+   =================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-card,
+  .social-icon,
+  .form-input,
+  .submit-button {
+    transition: none;
+    animation: none;
+  }
+  
+  .contact-card:hover,
+  .social-icon:hover {
+    transform: none;
+  }
+}
+
+/* Focus indicators for keyboard navigation */
+.contact-card:focus-visible,
+.social-icon:focus-visible,
+.form-input:focus-visible,
+.submit-button:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+/* ====
+===============================
+   PARALLAX SCROLLING EFFECTS
+   =================================== */
+
+/* Base parallax container */
+.parallax-container {
+  overflow-x: hidden;
+  perspective: 1px;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Parallax layers */
+.parallax-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.parallax-back {
+  transform: translateZ(-1px) scale(2);
+}
+
+.parallax-base {
+  transform: translateZ(0);
+}
+
+.parallax-front {
+  transform: translateZ(1px);
+}
+
+/* Geometric shapes parallax */
+.geometric-shapes {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.geometric-shapes .shape {
+  will-change: transform;
+  animation: floatParallax 6s ease-in-out infinite;
+}
+
+.shape-1 {
+  animation-delay: 0s;
+  animation-duration: 8s;
+}
+
+.shape-2 {
+  animation-delay: 2s;
+  animation-duration: 10s;
+}
+
+.shape-3 {
+  animation-delay: 4s;
+  animation-duration: 12s;
+}
+
+.shape-4 {
+  animation-delay: 1s;
+  animation-duration: 9s;
+}
+
+@keyframes floatParallax {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-20px) rotate(90deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(180deg);
+  }
+  75% {
+    transform: translateY(-30px) rotate(270deg);
+  }
+}
+
+/* Section background parallax */
+.section-bg {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Floating elements */
+.floating-element {
+  will-change: transform;
+  animation: floatingMotion 4s ease-in-out infinite;
+}
+
+@keyframes floatingMotion {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  25% {
+    transform: translateY(-10px) translateX(5px);
+  }
+  50% {
+    transform: translateY(-5px) translateX(-5px);
+  }
+  75% {
+    transform: translateY(-15px) translateX(3px);
+  }
+}
+
+/* Parallax text effects */
+.parallax-text {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Smooth parallax scrolling */
+.smooth-parallax {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Disable parallax on mobile for performance */
+@media (max-width: 768px) {
+  .parallax-container {
+    perspective: none;
+    height: auto;
+    overflow: visible;
+  }
+  
+  .parallax-layer {
+    position: relative;
+    transform: none !important;
+  }
+  
+  .geometric-shapes .shape {
+    animation-duration: 4s;
+  }
+  
+  .floating-element {
+    animation-duration: 2s;
+  }
+}
+
+/* Reduce parallax motion for motion-sensitive users */
+@media (prefers-reduced-motion: reduce) {
+  .parallax-container {
+    perspective: none;
+    height: auto;
+    overflow: visible;
+  }
+  
+  .parallax-layer,
+  .geometric-shapes,
+  .geometric-shapes .shape,
+  .floating-element,
+  .parallax-text {
+    transform: none !important;
+    animation: none !important;
+    will-change: auto !important;
+  }
+}
+
+/* ===================================
+   SCROLL-TRIGGERED ANIMATION ENHANCEMENTS
+   =================================== */
+
+/* Enhanced AOS animations */
+[data-aos="fade-up-enhanced"] {
+  transform: translate3d(0, 60px, 0);
+  opacity: 0;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-aos="fade-up-enhanced"].aos-animate {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+[data-aos="slide-left-enhanced"] {
+  transform: translate3d(-60px, 0, 0) rotateY(-15deg);
+  opacity: 0;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-aos="slide-left-enhanced"].aos-animate {
+  transform: translate3d(0, 0, 0) rotateY(0deg);
+  opacity: 1;
+}
+
+[data-aos="scale-up-enhanced"] {
+  transform: scale(0.8) rotateZ(-5deg);
+  opacity: 0;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-aos="scale-up-enhanced"].aos-animate {
+  transform: scale(1) rotateZ(0deg);
+  opacity: 1;
+}
+
+/* Staggered animations */
+.stagger-animation > * {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stagger-animation.animate-in > *:nth-child(1) { transition-delay: 0.1s; }
+.stagger-animation.animate-in > *:nth-child(2) { transition-delay: 0.2s; }
+.stagger-animation.animate-in > *:nth-child(3) { transition-delay: 0.3s; }
+.stagger-animation.animate-in > *:nth-child(4) { transition-delay: 0.4s; }
+.stagger-animation.animate-in > *:nth-child(5) { transition-delay: 0.5s; }
+
+.stagger-animation.animate-in > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Intersection observer triggered animations */
+.observe-animate {
+  opacity: 0;
+  transform: translateY(40px) scale(0.95);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.observe-animate.in-viewport {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Enhanced scroll indicators */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-color), var(--accent-secondary));
+  transform: scaleX(0);
+  transform-origin: left;
+  z-index: 1000;
+  will-change: transform;
+}
+
+/* Section reveal animations */
+.section-reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.section-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Performance optimized hover effects */
+.optimized-hover {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.optimized-hover:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.optimized-hover:not(:hover) {
+  will-change: auto;
+}
+
+/* ===================================
+   LOADING PERFORMANCE OPTIMIZATIONS
+   =================================== */
+
+/* Lazy loading animations */
+.lazy-animate {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease-out;
+}
+
+.lazy-animate.loaded {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Critical path animations */
+.critical-animate {
+  animation-fill-mode: both;
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Non-critical animations */
+.non-critical-animate {
+  animation-delay: 0.5s;
+  animation-fill-mode: both;
+}
+
+/* Preload animations */
+.preload-animate {
+  visibility: hidden;
+  animation-play-state: paused;
+}
+
+.preload-animate.ready {
+  visibility: visible;
+  animation-play-state: running;
+}

@@ -1,0 +1,28 @@
+{
+  "name": "portfolio-website",
+  "version": "1.0.0",
+  "description": "Modern portfolio website for K Yashwanth Kumar",
+  "main": "index.html",
+  "scripts": {
+    "build": "node build.js",
+    "serve": "python -m http.server 8000",
+    "serve-build": "cd dist && python -m http.server 8000",
+    "optimize-images": "node scripts/optimize-images.js",
+    "performance-test": "node scripts/performance-test.js",
+    "performance-audit": "lighthouse http://localhost:8000 --output=html --output-path=./performance-report.html",
+    "test": "npm run performance-test",
+    "dev": "npm run serve",
+    "prod": "npm run build && npm run serve-build"
+  },
+  "keywords": [
+    "portfolio",
+    "website",
+    "performance",
+    "optimization",
+    "progressive-enhancement"
+  ],
+  "author": "K Yashwanth Kumar",
+  "license": "MIT",
+  "devDependencies": {},
+  "dependencies": {}
+}

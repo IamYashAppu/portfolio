@@ -1,0 +1,114 @@
+/* Visibility Fix CSS - Ensure All Sections Are Visible */
+
+/* Ensure body and all main sections are visible */
+body {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Force all main sections to be visible */
+.hero-section,
+.about-section,
+.skills-section,
+.projects-section,
+.certifications-section,
+.achievements-section,
+.contact-section {
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: block !important;
+}
+
+/* Ensure hero section layout */
+.hero-section {
+    min-height: 100vh !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Ensure hero content is visible */
+.hero-container,
+.hero-content {
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: block !important;
+}
+
+/* Ensure navigation is visible */
+.header,
+.nav-container,
+.nav-menu {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Ensure section content is visible */
+.container,
+.section-title,
+.about-content,
+.skills-grid,
+.skill-category,
+.projects-grid,
+.project-card,
+.contact-section .container {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Ensure text content is visible */
+h1, h2, h3, h4, h5, h6,
+p, span, div, 
+.title-line,
+.subtitle-text,
+.description-text {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Ensure buttons are visible */
+.cta-button,
+.submit-button,
+button {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Fix AOS elements */
+[data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+}
+
+/* Preserve project card hover effects while ensuring visibility */
+.project-card {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.project-card:hover {
+    transform: translateY(-12px) rotateX(5deg) rotateY(5deg) !important;
+    box-shadow: 0 25px 50px rgba(0, 212, 255, 0.3) !important;
+}
+
+/* Ensure forms are visible */
+.contact-form,
+.form-group,
+.form-input {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Override any hiding animations */
+* {
+    animation-play-state: running !important;
+}
+
+/* Emergency visibility for everything */
+main *,
+section *,
+.container * {
+    max-opacity: 1 !important;
+}
